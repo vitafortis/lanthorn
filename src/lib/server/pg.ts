@@ -70,7 +70,7 @@ function poolConfig(t: Target, ssl: pg.PoolConfig['ssl']): pg.PoolConfig {
 		max: 4,
 		idleTimeoutMillis: 60_000,
 		connectionTimeoutMillis: 8_000,
-		application_name: 'pg-modern',
+		application_name: 'lanthorn',
 		// Belt and braces: the session default is read-only too, on top of the
 		// explicit READ ONLY transaction every read-only query runs in.
 		options: t.readOnly ? '-c default_transaction_read_only=on' : undefined,
@@ -146,10 +146,10 @@ export class NotFound extends Error {}
 export const NETWORK_HINTS: Record<string, string> = {
 	ECONNREFUSED:
 		'Nothing accepted the connection on that host and port. The port may not be published, or the database moved — rescan in Discover to find its current address.',
-	ENOTFOUND: 'That host name doesn’t resolve from pg·modern. Container names only resolve when pg·modern shares a Docker network with the database.',
-	EAI_AGAIN: 'That host name doesn’t resolve from pg·modern. Container names only resolve when pg·modern shares a Docker network with the database.',
-	ETIMEDOUT: 'The host didn’t answer. A firewall may be dropping traffic, or the address is on a network pg·modern can’t reach.',
-	EHOSTUNREACH: 'No route to that host from where pg·modern runs.',
+	ENOTFOUND: 'That host name doesn’t resolve from Lanthorn. Container names only resolve when Lanthorn shares a Docker network with the database.',
+	EAI_AGAIN: 'That host name doesn’t resolve from Lanthorn. Container names only resolve when Lanthorn shares a Docker network with the database.',
+	ETIMEDOUT: 'The host didn’t answer. A firewall may be dropping traffic, or the address is on a network Lanthorn can’t reach.',
+	EHOSTUNREACH: 'No route to that host from where Lanthorn runs.',
 	'55P03': 'Another session holds a lock on this table (a migration or VACUUM FULL, for example). Check the Activity tab, or try again when it finishes.'
 };
 

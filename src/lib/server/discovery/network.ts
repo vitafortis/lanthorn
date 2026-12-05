@@ -25,7 +25,7 @@ function ownAddresses(): Set<string> {
 }
 
 /**
- * Finds pg·modern's own container in a container list: by PGM_SELF_CONTAINER, by hostname
+ * Finds Lanthorn's own container in a container list: by PGM_SELF_CONTAINER, by hostname
  * (Docker's default is the short container id), or by one of this process's addresses.
  */
 export function findSelf(containers: ContainerNetworks[]): SelfNetworks {
@@ -43,7 +43,7 @@ export function findSelf(containers: ContainerNetworks[]): SelfNetworks {
 }
 
 /**
- * How pg·modern can get to a database container: over a network both are attached to,
+ * How Lanthorn can get to a database container: over a network both are attached to,
  * through a port published on the host, or not at all (and which network would fix that).
  */
 export function networkPath(db: ContainerNetworks, self: SelfNetworks, internalPort: number): NetworkPath {
@@ -60,7 +60,7 @@ export function networkPath(db: ContainerNetworks, self: SelfNetworks, internalP
 		shared,
 		published,
 		via: 'none',
-		// Joining a network only helps when pg·modern runs on the same Docker host.
+		// Joining a network only helps when Lanthorn runs on the same Docker host.
 		join: self.container ? joinable[0] : undefined,
 		publish: internalPort
 	};

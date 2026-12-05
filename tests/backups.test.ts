@@ -167,13 +167,13 @@ test('sftp host key fingerprints look like ssh-keygen -l', () => {
 
 // --- S3 ----------------------------------------------------------------------------
 
-const s3 = { endpoint: 'http://minio.lan:9000', region: 'us-east-1', bucket: 'backups', prefix: 'pg-modern', accessKeyId: 'AK', pathStyle: true };
+const s3 = { endpoint: 'http://minio.lan:9000', region: 'us-east-1', bucket: 'backups', prefix: 'lanthorn', accessKeyId: 'AK', pathStyle: true };
 
 test('S3 object URLs, path-style and virtual-hosted', () => {
-	assert.equal(fullKey(s3, 'a/b.dump'), 'pg-modern/a/b.dump');
+	assert.equal(fullKey(s3, 'a/b.dump'), 'lanthorn/a/b.dump');
 	assert.equal(fullKey({ ...s3, prefix: '' }, 'a/b.dump'), 'a/b.dump');
 	assert.equal(fullKey({ ...s3, prefix: '/x/' }, 'a'), 'x/a');
-	assert.equal(objectUrl(s3, 'pg-modern/a.dump').href, 'http://minio.lan:9000/backups/pg-modern/a.dump');
+	assert.equal(objectUrl(s3, 'lanthorn/a.dump').href, 'http://minio.lan:9000/backups/lanthorn/a.dump');
 	assert.equal(objectUrl({ ...s3, endpoint: 'https://s3.example.com', pathStyle: false }, 'k').href, 'https://backups.s3.example.com/k');
 	assert.equal(objectUrl({ ...s3, endpoint: 's3.example.com' }, 'k').href, 'https://s3.example.com/backups/k');
 });

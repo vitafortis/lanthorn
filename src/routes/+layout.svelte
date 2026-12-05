@@ -92,7 +92,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>pg·modern</title>
+	<title>Lanthorn</title>
 </svelte:head>
 
 <svelte:window {onkeydown} />
@@ -110,7 +110,7 @@
 				<a href="/" class="flex items-center gap-2.5">
 					<Logo size={26} />
 					{#if !collapsed}
-						<span class="text-[0.9375rem] font-semibold tracking-tight">pg<span class="text-primary">·</span>modern</span>
+						<span class="text-[0.9375rem] font-semibold tracking-tight">Lanthorn</span>
 					{/if}
 				</a>
 			</div>
@@ -225,7 +225,7 @@
 					{#if theme.value === 'dark'}<Sun />{:else}<Moon />{/if}
 				</button>
 				{#if !collapsed}
-					<span class="ml-1 truncate font-mono text-[0.6875rem] text-muted-foreground/70" title="pg·modern version">v{data.version}</span>
+					<span class="ml-1 truncate font-mono text-[0.6875rem] text-muted-foreground/70" title="Lanthorn version">v{data.version}</span>
 				{/if}
 				{#if data.auth === 'authenticated'}
 					<button class="btn btn-ghost btn-icon btn-sm {collapsed ? '' : 'ml-auto'}" title="Sign out" onclick={logout}><LogOut /></button>

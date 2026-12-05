@@ -103,7 +103,7 @@
 							{#if mysql}
 								<div class="flex items-center justify-between"><dt class="text-muted-foreground">Account can change data</dt><dd>{#if data.canWrite}<span class="badge badge-warning">yes</span>{:else}<span class="badge badge-success">no — SELECT only</span>{/if}</dd></div>
 							{/if}
-							<div class="flex items-center justify-between"><dt class="text-muted-foreground">pg·modern mode</dt><dd>{#if readOnly}<span class="badge badge-primary">read-only</span>{:else}<span class="badge badge-warning">read/write</span>{/if}</dd></div>
+							<div class="flex items-center justify-between"><dt class="text-muted-foreground">Lanthorn mode</dt><dd>{#if readOnly}<span class="badge badge-primary">read-only</span>{:else}<span class="badge badge-warning">read/write</span>{/if}</dd></div>
 							<div class="flex items-center justify-between"><dt class="flex items-center gap-2 text-muted-foreground"><Clock class="size-3.5" />Server up since</dt><dd class="text-xs">{ago(data.startedAt)}</dd></div>
 						</dl>
 						{#if mysql && data.grants?.length}
@@ -118,12 +118,12 @@
 						{/if}
 						{#if powerful && readOnly && mysql}
 							<p class="mt-3 rounded-lg bg-surface p-2.5 text-[0.6875rem] text-muted-foreground">
-								Tip: this account {data.superuser ? 'is a global admin' : 'can change data'}. pg·modern only lets reads through on read-only connections, but
+								Tip: this account {data.superuser ? 'is a global admin' : 'can change data'}. Lanthorn only lets reads through on read-only connections, but
 								an account with just <code class="font-mono">SELECT, SHOW VIEW</code> on the databases you browse is the strongest guarantee.
 							</p>
 						{:else if data.superuser && readOnly}
 							<p class="mt-3 rounded-lg bg-surface p-2.5 text-[0.6875rem] text-muted-foreground">
-								Tip: this role is a superuser. pg·modern enforces read-only transactions, but a dedicated role with only
+								Tip: this role is a superuser. Lanthorn enforces read-only transactions, but a dedicated role with only
 								<code class="font-mono">pg_read_all_data</code> is the strongest guarantee.
 							</p>
 						{/if}

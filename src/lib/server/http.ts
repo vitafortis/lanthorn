@@ -38,11 +38,11 @@ export function parseConnectionInput(body: unknown, { requirePassword = false } 
 	if (engine === 'sqlite') {
 		// A SQLite connection is a file: no host, port, user, password or TLS.
 		const path = str(typeof b.path === 'string' ? 'path' : 'database');
-		if (!path.startsWith('/')) throw new BadRequest('The SQLite path must be absolute (as pg·modern sees it, e.g. /appdata/sonarr/sonarr.db)');
+		if (!path.startsWith('/')) throw new BadRequest('The SQLite path must be absolute (as Lanthorn sees it, e.g. /appdata/sonarr/sonarr.db)');
 		if (/\0/.test(path)) throw new BadRequest('Invalid path');
 		const full = resolve(path);
 		if (full === config.dataDir || full.startsWith(`${config.dataDir}/`)) {
-			throw new BadRequest('Files in pg·modern’s own data folder can’t be opened as connections.');
+			throw new BadRequest('Files in Lanthorn’s own data folder can’t be opened as connections.');
 		}
 		return {
 			engine,

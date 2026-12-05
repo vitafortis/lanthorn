@@ -10,21 +10,21 @@ const db = (networks: Record<string, string>, published: { host: string; port: n
 	running: true
 });
 
-test('a network shared with pg·modern wins over a published port', () => {
-	const self = { inContainer: true, container: 'pg-modern', networks: ['database', 'pg-modern_default'] };
+test('a network shared with Lanthorn wins over a published port', () => {
+	const self = { inContainer: true, container: 'lanthorn', networks: ['database', 'lanthorn_default'] };
 	const p = networkPath(db({ database: '172.22.0.3', scanopy_default: '172.31.0.3' }, [{ host: '10.0.0.2', port: 5439 }]), self, 5432);
 	assert.equal(p.via, 'shared-network');
 	assert.deepEqual(p.shared, ['database']);
 });
 
 test('without a shared network, published ports are the way in', () => {
-	const self = { inContainer: true, container: 'pg-modern', networks: ['pg-modern_default'] };
+	const self = { inContainer: true, container: 'lanthorn', networks: ['lanthorn_default'] };
 	const p = networkPath(db({ app_default: '172.20.0.2' }, [{ host: '10.0.0.2', port: 5439 }]), self, 5432);
 	assert.equal(p.via, 'published-port');
 });
 
-test('suggests a network to join only when pg·modern runs on the same Docker host', () => {
-	const here = networkPath(db({ app_default: '' }), { inContainer: true, container: 'pg-modern', networks: ['x'] }, 5432);
+test('suggests a network to join only when Lanthorn runs on the same Docker host', () => {
+	const here = networkPath(db({ app_default: '' }), { inContainer: true, container: 'lanthorn', networks: ['x'] }, 5432);
 	assert.equal(here.via, 'none');
 	assert.equal(here.join, 'app_default');
 	const elsewhere = networkPath(db({ app_default: '' }), { inContainer: true, networks: [] }, 5432);

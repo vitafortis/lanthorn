@@ -110,21 +110,21 @@ export function diagnoseFile(path: string): FileDiagnosis {
 
 /** A fix the user can apply, from the error and what's on disk. Pure, for tests. */
 export function openHint(code: string | undefined, d: FileDiagnosis | null): string | undefined {
-	if (d && !d.exists) return 'The file doesn’t exist at this path inside pg·modern’s container. Mount the folder that holds it (read-only is fine for most databases) and use the path as pg·modern sees it.';
-	if (d && !d.readable) return 'pg·modern can’t read this file. The container runs as the `node` user (uid 1000): make the file readable for it, or run pg·modern with a user/group that can read it.';
+	if (d && !d.exists) return 'The file doesn’t exist at this path inside Lanthorn’s container. Mount the folder that holds it (read-only is fine for most databases) and use the path as Lanthorn sees it.';
+	if (d && !d.readable) return 'Lanthorn can’t read this file. The container runs as the `node` user (uid 1000): make the file readable for it, or run Lanthorn with a user/group that can read it.';
 	const walProblem =
 		d && (d.walHeader || d.wal) && (!d.shm || !d.shmReadable) && !d.dirWritable
-			? 'This database uses WAL mode. Reading a WAL database needs its -shm and -wal files to exist and be readable, or write access to the folder so SQLite can create them. While the app that owns it is running, the -shm file is normally there; otherwise mount the folder read-write for pg·modern (it still opens the database read-only), or take a snapshot instead.'
+			? 'This database uses WAL mode. Reading a WAL database needs its -shm and -wal files to exist and be readable, or write access to the folder so SQLite can create them. While the app that owns it is running, the -shm file is normally there; otherwise mount the folder read-write for Lanthorn (it still opens the database read-only), or take a snapshot instead.'
 			: undefined;
 	switch (code) {
 		case 'SQLITE_READONLY_DIRECTORY':
 		case 'SQLITE_READONLY_CANTINIT':
 		case 'SQLITE_READONLY_RECOVERY':
 		case 'SQLITE_CANTOPEN':
-			return walProblem ?? (code === 'SQLITE_CANTOPEN' ? 'SQLite couldn’t open the file. Check the path and that pg·modern can read the file and its folder.' : 'SQLite needs to create or update the -shm file next to this WAL database, but the folder is read-only for pg·modern. Mount it read-write, or open it while the owning app is running.');
+			return walProblem ?? (code === 'SQLITE_CANTOPEN' ? 'SQLite couldn’t open the file. Check the path and that Lanthorn can read the file and its folder.' : 'SQLite needs to create or update the -shm file next to this WAL database, but the folder is read-only for Lanthorn. Mount it read-write, or open it while the owning app is running.');
 		case 'SQLITE_READONLY':
 		case 'SQLITE_READONLY_ROLLBACK':
-			return walProblem ?? 'The database (or its folder) is read-only for pg·modern, or this connection is read-only. Writes need write access to the file, its -wal/-shm files and the folder.';
+			return walProblem ?? 'The database (or its folder) is read-only for Lanthorn, or this connection is read-only. Writes need write access to the file, its -wal/-shm files and the folder.';
 		case 'SQLITE_BUSY':
 		case 'SQLITE_BUSY_TIMEOUT':
 		case 'SQLITE_LOCKED':
@@ -277,7 +277,7 @@ const META_IDLE_MS = 5 * 60_000;
 const RUN_IDLE_MS = 60_000;
 
 /**
- * pg·modern's own store (users, sessions, encrypted secrets) and snapshots live in the
+ * Lanthorn's own store (users, sessions, encrypted secrets) and snapshots live in the
  * data dir; a connection must never point there (symlinks resolved).
  */
 export function insideDataDir(path: string): boolean {
@@ -292,7 +292,7 @@ export function insideDataDir(path: string): boolean {
 	return real === dataDir || real.startsWith(`${dataDir}/`);
 }
 
-const DATA_DIR_MESSAGE = 'Files in pg·modern’s own data folder can’t be opened as connections.';
+const DATA_DIR_MESSAGE = 'Files in Lanthorn’s own data folder can’t be opened as connections.';
 
 function connFor(id: string): Connection {
 	const conn = getConnection(id);

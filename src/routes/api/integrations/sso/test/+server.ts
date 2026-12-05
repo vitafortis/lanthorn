@@ -48,6 +48,6 @@ function describe(err: unknown, issuer: string): string {
 	const message = (err as Error).message;
 	if (message === 'fetch failed') return `Could not reach ${new URL(issuer).host}: ${innermost}`;
 	return /unexpected HTTP response status code|404/i.test(message)
-		? `${message}. Check the issuer URL — pg·modern appends /.well-known/openid-configuration to it.`
+		? `${message}. Check the issuer URL — Lanthorn appends /.well-known/openid-configuration to it.`
 		: message;
 }

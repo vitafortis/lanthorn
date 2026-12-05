@@ -23,7 +23,7 @@
 	}
 </script>
 
-<svelte:head><title>Sign in · pg·modern</title></svelte:head>
+<svelte:head><title>Sign in · Lanthorn</title></svelte:head>
 
 <AuthCard
 	title="Welcome back"

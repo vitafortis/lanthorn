@@ -1,5 +1,5 @@
 /**
- * SQLite databases that belong to a container: in a bind mount pg·modern can also see
+ * SQLite databases that belong to a container: in a bind mount Lanthorn can also see
  * under one of its scan folders (opened in place), or — opt-in — anywhere in the
  * container's mounts through the Docker archive API (copied as a snapshot).
  */
@@ -48,7 +48,7 @@ export async function containerSqlite(
 	}
 	if (archiveEnabled()) {
 		const { candidates, notes } = await discoverArchive(endpoint, c, handled);
-		if (notes.length) console.warn(`[pg-modern] SQLite discovery in ${c.name}: ${notes.join('; ')}`);
+		if (notes.length) console.warn(`[lanthorn] SQLite discovery in ${c.name}: ${notes.join('; ')}`);
 		out.push(...candidates);
 	}
 	return out;

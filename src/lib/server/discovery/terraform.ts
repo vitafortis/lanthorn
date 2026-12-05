@@ -408,7 +408,7 @@ function template(s: string, m: Module, ev: Eval): unknown {
 			out += typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' ? String(v) : UNRESOLVED;
 			i = end + 1;
 		} else if (s[i] === '%' && s[i + 1] === '{') {
-			ev.missing.push('a template directive pg·modern can’t evaluate');
+			ev.missing.push('a template directive Lanthorn can’t evaluate');
 			out += UNRESOLVED;
 			i = interpolationEnd(s, i + 1) + 1;
 		} else out += s[i++];
@@ -435,7 +435,7 @@ function evalExpr(text: string, m: Module, ev: Eval): unknown {
 		if (!ref) {
 			const parsed = parseExprText(text);
 			if (parsed !== undefined && !(parsed instanceof HclExpr)) return evaluate(parsed, m, ev);
-			ev.missing.push(`\`${text.length > 60 ? text.slice(0, 57) + '…' : text}\`, an expression pg·modern can’t evaluate`);
+			ev.missing.push(`\`${text.length > 60 ? text.slice(0, 57) + '…' : text}\`, an expression Lanthorn can’t evaluate`);
 			return undefined;
 		}
 		const segs = [...ref[2].matchAll(/\.([\w-]+)|\[\s*(?:"([^"]*)"|(\d+))\s*\]/g)].map((s) => s[1] ?? s[2] ?? Number(s[3]));
@@ -475,13 +475,13 @@ function lookup(root: string, segs: (string | number)[], text: string, m: Module
 		return walkPath(evaluate(l.value, m, ev), rest);
 	}
 	if (['each', 'count', 'self', 'path', 'terraform', 'module'].includes(root)) {
-		ev.missing.push(`${text}, which pg·modern can’t evaluate`);
+		ev.missing.push(`${text}, which Lanthorn can’t evaluate`);
 		return undefined;
 	}
 	const isData = root === 'data';
 	const [type, name, attr, ...tail] = (isData ? segs : [root, ...segs]).map(String);
 	if (!type || !name) {
-		ev.missing.push(`\`${text}\`, an expression pg·modern can’t evaluate`);
+		ev.missing.push(`\`${text}\`, an expression Lanthorn can’t evaluate`);
 		return undefined;
 	}
 	const key = `${isData ? 'data.' : ''}${type}.${name}`;
@@ -667,7 +667,7 @@ function urlCandidates(found: { path: string; value: string }[], label: string, 
 			const notes: string[] = [];
 			if (parsed.password?.includes('tfunresolved')) {
 				parsed.password = undefined;
-				notes.push(`Password comes from ${missing[0] ?? 'an expression pg·modern can’t evaluate'}.`);
+				notes.push(`Password comes from ${missing[0] ?? 'an expression Lanthorn can’t evaluate'}.`);
 			}
 			out.push({ ...parsed, name: `${label}${path ? `.${path}` : ''}`, fingerprint: fingerprint(parsed), hasPassword: !!parsed.password, source, notes });
 		}
@@ -873,7 +873,7 @@ export function terraformCandidates(files: TerraformFile[], ctx: TerraformContex
 			const [k, v] = splitEnv(line);
 			if (k.includes(UNRESOLVED)) continue;
 			env[k] = v.includes(UNRESOLVED) ? '' : v;
-			if (v.includes(UNRESOLVED)) envMissing[k] = ev.missing[0] ?? 'an expression pg·modern can’t evaluate';
+			if (v.includes(UNRESOLVED)) envMissing[k] = ev.missing[0] ?? 'an expression Lanthorn can’t evaluate';
 			if (/PASS/i.test(k)) passwordFiles.push(...ev.files);
 		}
 		const ports = block.body.blocks

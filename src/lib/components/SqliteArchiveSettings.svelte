@@ -30,8 +30,8 @@
 		<div class="min-w-0 flex-1">
 			<h2 class="flex items-center gap-2 text-sm font-semibold"><Database class="size-4 text-primary" />SQLite in containers</h2>
 			<p class="mt-1 text-xs text-muted-foreground">
-				SQLite files in scan folders, and in container bind mounts that pg·modern can also see, are always found and opened in place. Turn this on to
-				also find databases inside container volumes pg·modern can’t see, and browse read-only snapshots of them.
+				SQLite files in scan folders, and in container bind mounts that Lanthorn can also see, are always found and opened in place. Turn this on to
+				also find databases inside container volumes Lanthorn can’t see, and browse read-only snapshots of them.
 			</p>
 		</div>
 		{#if view}
@@ -51,13 +51,13 @@
 			<p class="flex items-center gap-1.5 font-medium text-foreground"><ShieldAlert class="size-3.5 text-warning" />What this allows</p>
 			<ul class="mt-1.5 list-disc space-y-1 pl-4">
 				<li>
-					pg·modern reads files inside your containers with <code class="font-mono">GET/HEAD /containers/&#123;id&#125;/archive</code>. The read-only
+					Lanthorn reads files inside your containers with <code class="font-mono">GET/HEAD /containers/&#123;id&#125;/archive</code>. The read-only
 					docker-socket-proxy (<code class="font-mono">CONTAINERS=1</code>, <code class="font-mono">POST=0</code>; linuxserver’s also needs <code class="font-mono">ALLOW_ARCHIVE=1</code>) allows this — so any file in any
-					container (secrets, keys, .env files) is readable by whoever controls pg·modern. Nothing can be written into a container.
+					container (secrets, keys, .env files) is readable by whoever controls Lanthorn. Nothing can be written into a container.
 				</li>
 				<li>Discovery stats known app paths and lists each non-media mount (stopping after 64 MB per mount).</li>
 				<li>
-					Imported databases are copied into pg·modern’s data folder (with their <code class="font-mono">-wal</code>, merged into the copy) and are always
+					Imported databases are copied into Lanthorn’s data folder (with their <code class="font-mono">-wal</code>, merged into the copy) and are always
 					read-only. Copying a live database isn’t a transactional backup; including the -wal makes it consistent in practice.
 				</li>
 			</ul>

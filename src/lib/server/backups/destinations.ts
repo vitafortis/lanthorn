@@ -86,7 +86,7 @@ export function fingerprint(key: Buffer): string {
 }
 
 async function sftpConnect(c: SftpConfig, s: DestinationSecrets, seen?: { hostKey?: string }): Promise<SftpClient> {
-	const client = new SftpClient('pg-modern');
+	const client = new SftpClient('lanthorn');
 	const pinned = c.hostKey.trim().replace(/=+$/, '');
 	await client.connect({
 		host: c.host,
@@ -193,8 +193,8 @@ export async function testDestination(dest: DestinationConfig, secrets: Destinat
 		}
 	}
 	const driver = driverFor(dest, secrets);
-	const key = `.pg-modern-test-${Date.now().toString(36)}.txt`;
-	const body = `pg-modern destination test ${new Date().toISOString()}\n`;
+	const key = `.lanthorn-test-${Date.now().toString(36)}.txt`;
+	const body = `lanthorn destination test ${new Date().toISOString()}\n`;
 	await driver.put(key, Readable.from([Buffer.from(body)]));
 	try {
 		const { stream } = await driver.get(key);

@@ -5,7 +5,7 @@
  * `HEAD /containers/{id}/archive?path=…` stats a path (X-Docker-Container-Path-Stat)
  * and `GET` streams it as a tar archive. Both are GET-class requests, so the read-only
  * docker-socket-proxy (CONTAINERS=1, POST=0) allows them; PUT (writing into a
- * container) stays blocked. Databases found this way are copied into pg·modern's data
+ * container) stays blocked. Databases found this way are copied into Lanthorn's data
  * dir as snapshots and browsed read-only.
  */
 import { request, type IncomingMessage } from 'node:http';

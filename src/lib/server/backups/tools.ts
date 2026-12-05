@@ -76,7 +76,7 @@ export class MissingTool extends Error {}
 export function requireTool(t: Tool | null, what: string): Tool {
 	if (!t) {
 		throw new MissingTool(
-			`${what} isn't installed on the pg·modern server. The Docker image ships it; when running from source, install the ` +
+			`${what} isn't installed on the Lanthorn server. The Docker image ships it; when running from source, install the ` +
 				(what.startsWith('pg_') ? 'PostgreSQL client tools (e.g. `brew install libpq` or `apk add postgresql18-client`)' : 'MariaDB client (e.g. `brew install mariadb` or `apk add mariadb-client`)') +
 				' and make sure it is on PATH.'
 		);
@@ -101,7 +101,7 @@ function pgEnv(t: Target): NodeJS.ProcessEnv {
 		// verify-full checks against the system CA store (libpq 16+).
 		...(t.sslMode === 'verify-full' ? { PGSSLROOTCERT: 'system' } : {}),
 		PGCONNECT_TIMEOUT: '15',
-		PGAPPNAME: 'pg-modern-backup'
+		PGAPPNAME: 'lanthorn-backup'
 	};
 }
 

@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes, scrypt } from 'node:crypto';
 
 /**
- * Portable, passphrase-encrypted backups of pg·modern's own configuration.
+ * Portable, passphrase-encrypted backups of Lanthorn's own configuration.
  *
  * The key is derived from the passphrase (scrypt), never from the master key, so a
  * backup restores on a new install whose master key is different. The envelope is
@@ -9,7 +9,9 @@ import { createCipheriv, createDecipheriv, randomBytes, scrypt } from 'node:cryp
  * header fields bound as additional data so they can't be swapped either).
  */
 
-export const BACKUP_FORMAT = 'pg-modern-backup' as const;
+export const BACKUP_FORMAT = 'lanthorn-backup' as const;
+/** Files written before the rename to Lanthorn; still restored (the format is part of the AAD, so it's kept as written). */
+export const LEGACY_BACKUP_FORMAT = 'pg-modern-backup' as const;
 export const BACKUP_VERSION = 1;
 export const MIN_PASSPHRASE = 12;
 
@@ -22,7 +24,7 @@ export interface KdfParams {
 }
 
 export interface BackupEnvelope {
-	format: typeof BACKUP_FORMAT;
+	format: typeof BACKUP_FORMAT | typeof LEGACY_BACKUP_FORMAT;
 	version: number;
 	createdAt: string;
 	appVersion: string;
@@ -98,11 +100,11 @@ export function parseEnvelope(input: unknown): BackupEnvelope {
 		try {
 			e = JSON.parse(input);
 		} catch {
-			throw new BackupError('Not a pg·modern backup file');
+			throw new BackupError('Not a Lanthorn backup file');
 		}
 	}
 	const o = e as Partial<BackupEnvelope> | null;
-	if (!o || typeof o !== 'object' || o.format !== BACKUP_FORMAT) throw new BackupError('Not a pg·modern backup file');
+	if (!o || typeof o !== 'object' || (o.format !== BACKUP_FORMAT && o.format !== LEGACY_BACKUP_FORMAT)) throw new BackupError('Not a Lanthorn backup file');
 	if (o.version !== BACKUP_VERSION) throw new BackupError(`Unsupported backup version ${o.version}`);
 	const k = o.kdf;
 	const isInt = (n: unknown, min: number, max: number) => Number.isInteger(n) && (n as number) >= min && (n as number) <= max;
@@ -142,7 +144,7 @@ export async function decodeBackup<T = unknown>(input: unknown, passphrase: stri
 	}
 }
 
-/** `pg-modern-backup-2026-10-08.pgmbackup` */
+/** `lanthorn-backup-2026-10-08.pgmbackup` */
 export function backupFilename(date = new Date()): string {
-	return `pg-modern-backup-${date.toISOString().slice(0, 10)}.pgmbackup`;
+	return `lanthorn-backup-${date.toISOString().slice(0, 10)}.pgmbackup`;
 }

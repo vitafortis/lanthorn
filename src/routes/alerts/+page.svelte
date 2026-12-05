@@ -383,7 +383,7 @@
 	] as const;
 </script>
 
-<svelte:head><title>Alerts · pg·modern</title></svelte:head>
+<svelte:head><title>Alerts · Lanthorn</title></svelte:head>
 
 <div class="h-full overflow-y-auto">
 	<PageHeader title="Alerts" description="Checks every database in the background and notifies you when something needs attention.">

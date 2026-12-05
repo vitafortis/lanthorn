@@ -167,7 +167,7 @@
 		tab === 'docker' ? dockerTotal - dockerCount : tab === 'files' ? fileTotal - fileCount : managersTotal - managersVisible
 	);
 
-	// Where pg·modern itself sits, as seen by the scan behind the current tab.
+	// Where Lanthorn itself sits, as seen by the scan behind the current tab.
 	const selfInfo = $derived.by((): SelfNetworks | undefined => {
 		const all =
 			tab === 'docker'
@@ -185,7 +185,7 @@
 				? (files?.files ?? []).flatMap((f) => f.candidates)
 				: (managerScans ?? []).flatMap((m) => m.environments.flatMap((e) => e.projects.flatMap((p) => p.candidates)))
 	);
-	// Networks that would give pg·modern a route to databases it can't reach today.
+	// Networks that would give Lanthorn a route to databases it can't reach today.
 	const joinable = $derived.by(() => {
 		const byNet = new Map<string, Set<string>>();
 		for (const c of tabCandidates) {
@@ -235,7 +235,7 @@
 	}
 </script>
 
-<svelte:head><title>Discover · pg·modern</title></svelte:head>
+<svelte:head><title>Discover · Lanthorn</title></svelte:head>
 
 <div class="flex h-full flex-col">
 	<div class="min-h-0 flex-1 overflow-y-auto">
@@ -281,7 +281,7 @@
 				<button
 					class="btn btn-sm {filters.reachable ? 'btn-secondary text-primary' : 'btn-ghost'}"
 					aria-pressed={filters.reachable}
-					title="Hide servers pg·modern can't open a TCP connection to"
+					title="Hide servers Lanthorn can't open a TCP connection to"
 					onclick={() => (filters.reachable = !filters.reachable)}
 				>
 					<Wifi />Reachable only
@@ -307,13 +307,13 @@
 				<div class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
 					<Network class="size-3.5" />
 					{#if selfInfo.container}
-						pg·modern runs as <span class="font-mono text-foreground">{selfInfo.container}</span> on
+						Lanthorn runs as <span class="font-mono text-foreground">{selfInfo.container}</span> on
 						{#each selfInfo.networks as n (n)}<span class="rounded-md border border-success/30 bg-success/10 px-1.5 py-px font-mono text-[0.6875rem] text-success">{n}</span>{/each}
 						<span>— databases on these networks are reachable by name.</span>
 					{:else if selfInfo.inContainer}
-						pg·modern isn’t one of this host’s containers, so only published ports are reachable from it.
+						Lanthorn isn’t one of this host’s containers, so only published ports are reachable from it.
 					{:else}
-						pg·modern isn’t running in a container; it reaches databases through published ports and container IPs.
+						Lanthorn isn’t running in a container; it reaches databases through published ports and container IPs.
 					{/if}
 				</div>
 			{/if}
@@ -322,7 +322,7 @@
 					<div class="flex flex-wrap items-center gap-2">
 						<Unplug class="size-4 text-warning" />
 						<span class="text-foreground">
-							{stranded === 1 ? '1 database has' : `${stranded} databases have`} no route from pg·modern.
+							{stranded === 1 ? '1 database has' : `${stranded} databases have`} no route from Lanthorn.
 							Attaching it to {joinable.length === 1 ? 'one network' : `${joinable.length} networks`} would fix that.
 						</span>
 						<button class="btn btn-secondary btn-sm ml-auto" onclick={() => (showJoin = !showJoin)}>{showJoin ? 'Hide' : 'Show'} compose change</button>
@@ -343,7 +343,7 @@
 								<Copy />
 							</button>
 						</div>
-						<p class="mt-2 text-muted-foreground">Add this to pg·modern’s compose file and run <span class="font-mono">docker compose up -d</span>, then rescan.</p>
+						<p class="mt-2 text-muted-foreground">Add this to Lanthorn’s compose file and run <span class="font-mono">docker compose up -d</span>, then rescan.</p>
 					{/if}
 				</div>
 			{/if}
@@ -401,7 +401,7 @@
 										<summary class="cursor-pointer px-4 py-2.5 text-xs text-muted-foreground select-none hover:text-foreground">
 											{group.skipped.length} other container{group.skipped.length === 1 ? '' : 's'} without a database
 											{#if group.skipped.some((c) => otherEngine(c.image))}
-												<span class="ml-1">— includes {[...new Set(group.skipped.map((c) => otherEngine(c.image)).filter(Boolean))].join(', ')}, which pg·modern doesn't support</span>
+												<span class="ml-1">— includes {[...new Set(group.skipped.map((c) => otherEngine(c.image)).filter(Boolean))].join(', ')}, which Lanthorn doesn't support</span>
 											{/if}
 										</summary>
 										<div class="max-h-80 divide-y divide-border overflow-y-auto border-t border-border">
@@ -420,7 +420,7 @@
 						{/each}
 						{#if docker.every((g) => g.endpoint.startsWith('unix://'))}
 							<p class="text-[0.6875rem] text-muted-foreground">
-								Only the Docker on the machine running pg·modern is scanned. Databases on other hosts? Connect
+								Only the Docker on the machine running Lanthorn is scanned. Databases on other hosts? Connect
 								<a class="text-primary" href="/integrations#arcane">Arcane</a> or add a <a class="text-primary" href="/integrations#docker">tcp:// endpoint</a>.
 							</p>
 						{/if}
@@ -434,7 +434,7 @@
 							<div class="mx-auto grid size-11 place-items-center rounded-xl bg-primary-soft text-primary"><Boxes class="size-5" /></div>
 							<h2 class="mt-4 font-semibold tracking-tight">Read stacks straight from Arcane</h2>
 							<p class="mt-1.5 text-sm text-muted-foreground">
-								Connect an Arcane instance with an API key and pg·modern finds Postgres, MySQL and MariaDB in every container and project across all of its
+								Connect an Arcane instance with an API key and Lanthorn finds Postgres, MySQL and MariaDB in every container and project across all of its
 								environments — no folder mounts or file permissions needed.
 							</p>
 							<a class="btn btn-primary mt-5" href="/integrations#arcane"><Plus />Connect Arcane</a>

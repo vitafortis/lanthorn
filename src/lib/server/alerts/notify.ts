@@ -20,7 +20,7 @@ export interface Notification {
 	/** When the alert started firing (ISO). */
 	since: string | null;
 	at: string;
-	/** Link to the connection in pg·modern, when a public URL is configured. */
+	/** Link to the connection in Lanthorn, when a public URL is configured. */
 	url: string | null;
 }
 
@@ -106,18 +106,18 @@ export function slackBody(n: Notification, format: string | undefined) {
 					title: n.title,
 					...(n.url ? { title_link: n.url } : {}),
 					text: n.message,
-					footer: n.connection ? `pg·modern · ${n.connection.name}` : 'pg·modern',
+					footer: n.connection ? `Lanthorn · ${n.connection.name}` : 'Lanthorn',
 					ts
 				}
 			]
 		};
 	}
-	const context = [n.connection ? `*${slackEscape(n.connection.name)}* · ${n.connection.engine}` : 'pg·modern', `<!date^${ts}^{date_short_pretty} {time}|${n.at}>`];
+	const context = [n.connection ? `*${slackEscape(n.connection.name)}* · ${n.connection.engine}` : 'Lanthorn', `<!date^${ts}^{date_short_pretty} {time}|${n.at}>`];
 	const blocks: unknown[] = [
 		{ type: 'section', text: { type: 'mrkdwn', text: `${EMOJI[t]} *${slackEscape(subject(n))}*\n${slackEscape(n.message).slice(0, 2900)}` } },
 		{ type: 'context', elements: context.map((text) => ({ type: 'mrkdwn', text })) }
 	];
-	if (n.url) blocks.push({ type: 'actions', elements: [{ type: 'button', text: { type: 'plain_text', text: 'Open in pg·modern' }, url: n.url }] });
+	if (n.url) blocks.push({ type: 'actions', elements: [{ type: 'button', text: { type: 'plain_text', text: 'Open in Lanthorn' }, url: n.url }] });
 	// `text` is the push/fallback line; the coloured attachment carries the blocks.
 	return { text: subject(n), attachments: [{ color: SLACK_COLORS[t], blocks }] };
 }
@@ -125,13 +125,13 @@ export function slackBody(n: Notification, format: string | undefined) {
 export function telegramText(n: Notification): string {
 	const lines = [`${EMOJI[tone(n)]} <b>${html(subject(n))}</b>`, html(n.message)];
 	if (n.connection) lines.push(`<i>${html(n.connection.name)} · ${html(n.connection.engine)}</i>`);
-	if (n.url) lines.push(`<a href="${html(n.url)}">Open in pg·modern</a>`);
+	if (n.url) lines.push(`<a href="${html(n.url)}">Open in Lanthorn</a>`);
 	return lines.join('\n').slice(0, 4000);
 }
 
 export function matrixContent(n: Notification) {
 	const plain = [subject(n), n.message, n.url ?? ''].filter(Boolean).join('\n');
-	const rich = [`<b>${EMOJI[tone(n)]} ${html(subject(n))}</b>`, html(n.message), n.url ? `<a href="${html(n.url)}">Open in pg·modern</a>` : ''].filter(Boolean).join('<br>');
+	const rich = [`<b>${EMOJI[tone(n)]} ${html(subject(n))}</b>`, html(n.message), n.url ? `<a href="${html(n.url)}">Open in Lanthorn</a>` : ''].filter(Boolean).join('<br>');
 	return { msgtype: 'm.notice', body: plain, format: 'org.matrix.custom.html', formatted_body: rich };
 }
 
@@ -151,7 +151,7 @@ export function buildRequest(kind: Exclude<ChannelKind, 'email' | 'matrix'>, con
 					title: subject(n),
 					message: n.message,
 					priority: t === 'critical' ? 5 : t === 'warning' ? 4 : 3,
-					tags: [t === 'ok' ? 'white_check_mark' : t === 'critical' ? 'rotating_light' : t === 'warning' ? 'warning' : 'bell', 'pg-modern'],
+					tags: [t === 'ok' ? 'white_check_mark' : t === 'critical' ? 'rotating_light' : t === 'warning' ? 'warning' : 'bell', 'lanthorn'],
 					...(n.url ? { click: n.url } : {})
 				})
 			};
@@ -172,7 +172,7 @@ export function buildRequest(kind: Exclude<ChannelKind, 'email' | 'matrix'>, con
 				url: secrets.url,
 				headers: json,
 				body: JSON.stringify({
-					username: 'pg·modern',
+					username: 'Lanthorn',
 					embeds: [
 						{
 							title: subject(n).slice(0, 256),
@@ -204,7 +204,7 @@ export function buildRequest(kind: Exclude<ChannelKind, 'email' | 'matrix'>, con
 					message: n.message.slice(0, 1024),
 					priority: t === 'critical' ? 1 : t === 'ok' ? -1 : 0,
 					timestamp: Math.floor(new Date(n.at).getTime() / 1000),
-					...(n.url ? { url: n.url, url_title: 'Open in pg·modern' } : {}),
+					...(n.url ? { url: n.url, url_title: 'Open in Lanthorn' } : {}),
 					...(config.device ? { device: config.device } : {}),
 					...(config.sound ? { sound: config.sound } : {})
 				})
@@ -223,14 +223,14 @@ export function buildRequest(kind: Exclude<ChannelKind, 'email' | 'matrix'>, con
 					message: n.message,
 					data: {
 						tag: n.rule && n.connection ? `pgm-${n.rule.id}-${n.connection.id}` : 'pgm-test',
-						group: 'pg-modern',
+						group: 'lanthorn',
 						...(n.url ? { url: n.url, clickAction: n.url } : {})
 					}
 				})
 			};
 		}
 		case 'webhook': {
-			const headers: Record<string, string> = { ...json, 'user-agent': 'pg-modern' };
+			const headers: Record<string, string> = { ...json, 'user-agent': 'lanthorn' };
 			if (secrets.authorization) headers.authorization = secrets.authorization;
 			return { url: secrets.url, headers, body: JSON.stringify(webhookPayload(n)) };
 		}

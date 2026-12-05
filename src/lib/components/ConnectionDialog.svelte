@@ -180,7 +180,7 @@
 <Dialog
 	bind:open={() => open, (v) => !v && (editor.target = null)}
 	title={editing ? `Edit ${editing.name}` : 'New connection'}
-	description={sqlite ? 'A SQLite database file pg·modern can read.' : 'Credentials are encrypted at rest with AES-256-GCM.'}
+	description={sqlite ? 'A SQLite database file Lanthorn can read.' : 'Credentials are encrypted at rest with AES-256-GCM.'}
 	width="max-w-xl"
 >
 	<form id="conn-form" onsubmit={save} class="space-y-4">
@@ -245,7 +245,7 @@
 				{:else}
 					<input id="c-path" class="input font-mono text-[0.8125rem]" required placeholder="/appdata/sonarr/sonarr.db" bind:value={form.database} />
 					<p class="mt-1 text-[0.6875rem] text-muted-foreground">
-						The path as pg·modern sees it — inside its container, mount the app’s folder (e.g. <code class="font-mono">/opt/appdata:/appdata</code>).
+						The path as Lanthorn sees it — inside its container, mount the app’s folder (e.g. <code class="font-mono">/opt/appdata:/appdata</code>).
 					</p>
 				{/if}
 			</div>
@@ -345,7 +345,7 @@
 			>
 				<ShieldCheck class="size-4 shrink-0 text-primary" />
 				<span class="flex-1">
-					<span class="block text-[0.8125rem] font-medium">Create a read-only user for pg·modern</span>
+					<span class="block text-[0.8125rem] font-medium">Create a read-only user for Lanthorn</span>
 					<span class="block text-xs text-muted-foreground">Generate SQL for a dedicated login with only read privileges, then switch this connection to it.</span>
 				</span>
 			</button>

@@ -12,7 +12,7 @@ const PASS = 'a long enough passphrase';
 test('roundtrip: encode then decode returns the payload', async () => {
 	const payload = { connections: [{ id: 'c1', password: 'pw' }], n: 1 };
 	const env = await encodeBackup(payload, PASS, FAST);
-	assert.equal(env.format, 'pg-modern-backup');
+	assert.equal(env.format, 'lanthorn-backup');
 	assert.equal(env.version, 1);
 	assert.equal(env.cipher, 'aes-256-gcm');
 	assert.equal(env.kdf.name, 'scrypt');
@@ -20,6 +20,13 @@ test('roundtrip: encode then decode returns the payload', async () => {
 	assert.ok(!JSON.stringify(env).includes('"pw"'), 'payload is not in the clear');
 	const { payload: back } = await decodeBackup(JSON.stringify(env), PASS);
 	assert.deepEqual(back, payload);
+});
+
+test('backups written as pg·modern still restore', async () => {
+	// Made by the last pg·modern release; the format string is part of the authenticated header.
+	const legacy = '{"format":"pg-modern-backup","version":1,"createdAt":"2026-12-05T14:26:12.083Z","appVersion":"1.0.0","kdf":{"name":"scrypt","N":1024,"r":8,"p":1,"salt":"K6fd4iHNiyTK6FXUMmqPcQ=="},"cipher":"aes-256-gcm","iv":"M8X7xEyytMoTsIZ2","tag":"o74XGRHxlKuSrarrgqf0KQ==","data":"LYoOzQ3wxjK0Ho54GKPxZp3C0JxHiSqSUfW6kao="}';
+	const { payload } = await decodeBackup(legacy, PASS);
+	assert.deepEqual(payload, { connections: [{ id: 'c1' }] });
 });
 
 test('short passphrases are refused', async () => {
@@ -43,8 +50,8 @@ test('tampered ciphertext, tag or header fails', async () => {
 });
 
 test('non-backups and absurd scrypt costs are rejected before decrypting', () => {
-	assert.throws(() => parseEnvelope('{"hello":1}'), /Not a pg·modern backup/);
-	assert.throws(() => parseEnvelope('nope'), /Not a pg·modern backup/);
+	assert.throws(() => parseEnvelope('{"hello":1}'), /Not a Lanthorn backup/);
+	assert.throws(() => parseEnvelope('nope'), /Not a Lanthorn backup/);
 	assert.throws(
 		() => parseEnvelope({ format: 'pg-modern-backup', version: 1, createdAt: '', appVersion: '', cipher: 'aes-256-gcm', iv: '', tag: '', data: '', kdf: { name: 'scrypt', N: 1 << 20, r: 32, p: 1, salt: '' } }),
 		/Damaged/
@@ -52,7 +59,7 @@ test('non-backups and absurd scrypt costs are rejected before decrypting', () =>
 });
 
 test('filename is dated', () => {
-	assert.equal(backupFilename(new Date('2026-10-08T12:00:00Z')), 'pg-modern-backup-2026-10-08.pgmbackup');
+	assert.equal(backupFilename(new Date('2026-10-08T12:00:00Z')), 'lanthorn-backup-2026-10-08.pgmbackup');
 });
 
 test('store export restores on a fresh install with a different master key', () => {

@@ -20,7 +20,7 @@ import {
 import { PASSWORD_ALPHABET, generatePassword } from '../src/lib/password.ts';
 
 const pgBase: PgReadOnlyOptions = {
-	role: 'pgmodern_ro',
+	role: 'lanthorn_ro',
 	password: 'secret',
 	database: 'app',
 	mode: 'schemas',
@@ -71,14 +71,14 @@ test('mysqlGrantDatabase escapes GRANT wildcards so names match literally', () =
 
 test('Postgres script: role, connect, per-schema grants and default privileges per owner', () => {
 	const sql = pgReadOnlyUserSql({ ...pgBase, schemas: [{ name: 'public', owners: ['app_owner', 'migrator', 'pg_database_owner'] }, { name: 'Sales', owners: [] }] }).map((s) => s.sql);
-	assert.equal(sql[0], `CREATE ROLE "pgmodern_ro" WITH LOGIN PASSWORD 'secret' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION`);
-	assert.ok(sql.includes(`ALTER ROLE "pgmodern_ro" SET default_transaction_read_only = on`));
-	assert.ok(sql.includes(`GRANT CONNECT ON DATABASE "app" TO "pgmodern_ro"`));
-	assert.ok(sql.includes(`GRANT USAGE ON SCHEMA "public" TO "pgmodern_ro"`));
-	assert.ok(sql.includes(`GRANT SELECT ON ALL TABLES IN SCHEMA "Sales" TO "pgmodern_ro"`));
-	assert.ok(sql.includes(`GRANT SELECT ON ALL SEQUENCES IN SCHEMA "public" TO "pgmodern_ro"`));
-	assert.ok(sql.includes(`ALTER DEFAULT PRIVILEGES FOR ROLE "app_owner" IN SCHEMA "public" GRANT SELECT ON TABLES TO "pgmodern_ro"`));
-	assert.ok(sql.includes(`ALTER DEFAULT PRIVILEGES FOR ROLE "migrator" IN SCHEMA "public" GRANT SELECT ON SEQUENCES TO "pgmodern_ro"`));
+	assert.equal(sql[0], `CREATE ROLE "lanthorn_ro" WITH LOGIN PASSWORD 'secret' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION`);
+	assert.ok(sql.includes(`ALTER ROLE "lanthorn_ro" SET default_transaction_read_only = on`));
+	assert.ok(sql.includes(`GRANT CONNECT ON DATABASE "app" TO "lanthorn_ro"`));
+	assert.ok(sql.includes(`GRANT USAGE ON SCHEMA "public" TO "lanthorn_ro"`));
+	assert.ok(sql.includes(`GRANT SELECT ON ALL TABLES IN SCHEMA "Sales" TO "lanthorn_ro"`));
+	assert.ok(sql.includes(`GRANT SELECT ON ALL SEQUENCES IN SCHEMA "public" TO "lanthorn_ro"`));
+	assert.ok(sql.includes(`ALTER DEFAULT PRIVILEGES FOR ROLE "app_owner" IN SCHEMA "public" GRANT SELECT ON TABLES TO "lanthorn_ro"`));
+	assert.ok(sql.includes(`ALTER DEFAULT PRIVILEGES FOR ROLE "migrator" IN SCHEMA "public" GRANT SELECT ON SEQUENCES TO "lanthorn_ro"`));
 	assert.ok(!sql.some((s) => s.includes('pg_database_owner')), 'predefined roles are skipped');
 	assert.ok(!sql.some((s) => /pg_monitor|pg_read_all/.test(s)));
 	assert.ok(!sql.some((s) => /\b(INSERT|UPDATE|DELETE|TRUNCATE|ALL PRIVILEGES)\b/.test(s)));
@@ -86,12 +86,12 @@ test('Postgres script: role, connect, per-schema grants and default privileges p
 
 test('Postgres script options: monitoring roles, pg_read_all_data, no default privileges', () => {
 	const mon = pgReadOnlyUserSql({ ...pgBase, monitor: true, readAllStats: true }).map((s) => s.sql);
-	assert.ok(mon.includes('GRANT pg_monitor TO "pgmodern_ro"'));
-	assert.ok(!mon.includes('GRANT pg_read_all_stats TO "pgmodern_ro"'), 'pg_monitor already includes it');
+	assert.ok(mon.includes('GRANT pg_monitor TO "lanthorn_ro"'));
+	assert.ok(!mon.includes('GRANT pg_read_all_stats TO "lanthorn_ro"'), 'pg_monitor already includes it');
 	const stats = pgReadOnlyUserSql({ ...pgBase, readAllStats: true }).map((s) => s.sql);
-	assert.ok(stats.includes('GRANT pg_read_all_stats TO "pgmodern_ro"'));
+	assert.ok(stats.includes('GRANT pg_read_all_stats TO "lanthorn_ro"'));
 	const all = pgReadOnlyUserSql({ ...pgBase, mode: 'read_all_data', schemas: [] }).map((s) => s.sql);
-	assert.ok(all.includes('GRANT pg_read_all_data TO "pgmodern_ro"'));
+	assert.ok(all.includes('GRANT pg_read_all_data TO "lanthorn_ro"'));
 	assert.ok(!all.some((s) => s.includes('SCHEMA')));
 	const noDefaults = pgReadOnlyUserSql({ ...pgBase, defaultPrivileges: false }).map((s) => s.sql);
 	assert.ok(!noDefaults.some((s) => s.includes('DEFAULT PRIVILEGES')));
@@ -149,16 +149,16 @@ test('validatePg rejects bad input', () => {
 });
 
 test('MySQL script: user, per-database SELECT/SHOW VIEW, optional PROCESS and performance_schema', () => {
-	const stmts = mysqlReadOnlyUserSql({ user: 'pgmodern_ro', host: '%', password: 'secret', databases: ['shop', 'my_app'], process: true, performanceSchema: true });
+	const stmts = mysqlReadOnlyUserSql({ user: 'lanthorn_ro', host: '%', password: 'secret', databases: ['shop', 'my_app'], process: true, performanceSchema: true });
 	const sql = stmts.map((s) => s.sql);
 	assert.deepEqual(sql, [
-		"CREATE USER 'pgmodern_ro'@'%' IDENTIFIED BY 'secret'",
-		"GRANT SELECT, SHOW VIEW ON `shop`.* TO 'pgmodern_ro'@'%'",
-		"GRANT SELECT, SHOW VIEW ON `my\\_app`.* TO 'pgmodern_ro'@'%'",
-		"GRANT PROCESS ON *.* TO 'pgmodern_ro'@'%'",
-		"GRANT SELECT ON `performance\\_schema`.* TO 'pgmodern_ro'@'%'"
+		"CREATE USER 'lanthorn_ro'@'%' IDENTIFIED BY 'secret'",
+		"GRANT SELECT, SHOW VIEW ON `shop`.* TO 'lanthorn_ro'@'%'",
+		"GRANT SELECT, SHOW VIEW ON `my\\_app`.* TO 'lanthorn_ro'@'%'",
+		"GRANT PROCESS ON *.* TO 'lanthorn_ro'@'%'",
+		"GRANT SELECT ON `performance\\_schema`.* TO 'lanthorn_ro'@'%'"
 	]);
-	assert.equal(stmts[0].display, "CREATE USER 'pgmodern_ro'@'%' IDENTIFIED BY '********'");
+	assert.equal(stmts[0].display, "CREATE USER 'lanthorn_ro'@'%' IDENTIFIED BY '********'");
 	const all = mysqlReadOnlyUserSql({ user: 'ro', host: '10.0.0.%', password: 'p', databases: '*', process: false, performanceSchema: false }).map((s) => s.sql);
 	assert.deepEqual(all, ["CREATE USER 'ro'@'10.0.0.%' IDENTIFIED BY 'p'", "GRANT SELECT, SHOW VIEW ON *.* TO 'ro'@'10.0.0.%'"]);
 });

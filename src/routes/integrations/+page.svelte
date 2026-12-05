@@ -48,7 +48,7 @@
 
 	const blankSso = () => ({
 		issuer: '',
-		clientId: 'pg-modern',
+		clientId: 'lanthorn',
 		clientSecret: '',
 		name: 'Authentik',
 		scopes: 'openid email profile',
@@ -69,7 +69,7 @@
 	let confirmRemoveSso = $state(false);
 
 	const PROVIDERS = [
-		{ name: 'Authentik', issuer: 'https://auth.example.com/application/o/pg-modern/' },
+		{ name: 'Authentik', issuer: 'https://auth.example.com/application/o/lanthorn/' },
 		{ name: 'Authelia', issuer: 'https://auth.example.com' },
 		{ name: 'Keycloak', issuer: 'https://kc.example.com/realms/homelab' },
 		{ name: 'Pocket ID', issuer: 'https://id.example.com' },
@@ -210,10 +210,10 @@
 	const ssoLocked = $derived(sso?.source === 'env');
 </script>
 
-<svelte:head><title>Integrations · pg·modern</title></svelte:head>
+<svelte:head><title>Integrations · Lanthorn</title></svelte:head>
 
 <div class="h-full overflow-y-auto">
-	<PageHeader title="Integrations" description="Sign-in providers and the places pg·modern discovers databases from." />
+	<PageHeader title="Integrations" description="Sign-in providers and the places Lanthorn discovers databases from." />
 
 	<div class="max-w-5xl space-y-5 px-8 pb-12">
 		<!-- SSO -->
@@ -444,7 +444,7 @@
 			<section id="folders" class="card scroll-mt-6 p-5">
 				<h2 class="flex items-center gap-2 text-sm font-semibold"><FolderSearch class="size-4 text-primary" />Scan folders</h2>
 				<p class="mt-1 text-xs text-muted-foreground">
-					Folders on the machine running pg·modern (inside its container, if it runs in Docker), searched up to {envSources.scanDepth} levels for
+					Folders on the machine running Lanthorn (inside its container, if it runs in Docker), searched up to {envSources.scanDepth} levels for
 					<code class="font-mono">.env</code> and compose files, and SQLite databases.
 				</p>
 				<div class="mt-4 space-y-1.5">

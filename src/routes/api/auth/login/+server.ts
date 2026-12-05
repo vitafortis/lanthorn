@@ -7,7 +7,7 @@ import { audit } from '#lib/server/permissions.ts';
 import type { RequestHandler } from './$types';
 
 // Verified against when the user doesn't exist, so timing doesn't reveal valid emails.
-const DUMMY_HASH = hashPassword('pg-modern-dummy-password');
+const DUMMY_HASH = hashPassword('lanthorn-dummy-password');
 
 export const POST: RequestHandler = async ({ request, cookies, locals, getClientAddress }) => {
 	if (localLoginDisabled()) return json({ message: 'Password sign-in is disabled; use SSO' }, { status: 403 });

@@ -60,6 +60,6 @@ export function audit(
 			ip: locals.ip ?? null
 		});
 	} catch (err) {
-		console.error('[pg-modern] audit write failed', err);
+		console.error('[lanthorn] audit write failed', err);
 	}
 }

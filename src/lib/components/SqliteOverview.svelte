@@ -100,7 +100,7 @@
 					<section class="card p-4">
 						<h3 class="mb-3 flex items-center gap-2 text-[0.8125rem] font-semibold"><ShieldCheck class="size-4 text-primary" />Access</h3>
 						<dl class="space-y-2 text-[0.8125rem]">
-							<div class="flex items-center justify-between"><dt class="text-muted-foreground">pg·modern mode</dt><dd>{#if readOnly}<span class="badge badge-primary">read-only</span>{:else}<span class="badge badge-warning">read/write</span>{/if}</dd></div>
+							<div class="flex items-center justify-between"><dt class="text-muted-foreground">Lanthorn mode</dt><dd>{#if readOnly}<span class="badge badge-primary">read-only</span>{:else}<span class="badge badge-warning">read/write</span>{/if}</dd></div>
 						</dl>
 						<p class="mt-3 rounded-lg bg-surface p-2.5 text-[0.6875rem] text-muted-foreground">
 							{#if data.snapshot}

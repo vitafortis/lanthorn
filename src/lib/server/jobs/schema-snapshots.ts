@@ -20,7 +20,7 @@ defineJob({
 			if (!conn) continue;
 			try {
 				const r = await checkForChanges(id);
-				if (r.changed) console.log(`[pg-modern] Schema of "${conn.name}" changed; stored snapshot ${r.snapshot.id}`);
+				if (r.changed) console.log(`[lanthorn] Schema of "${conn.name}" changed; stored snapshot ${r.snapshot.id}`);
 			} catch (err) {
 				failures.push(`${conn.name}: ${(err as Error).message}`);
 			}

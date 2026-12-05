@@ -52,7 +52,7 @@
 	}
 </script>
 
-<svelte:head><title>{welcome ? 'Finish setting up' : 'My account'} · pg·modern</title></svelte:head>
+<svelte:head><title>{welcome ? 'Finish setting up' : 'My account'} · Lanthorn</title></svelte:head>
 
 {#if welcome}
 	<div class="relative grid min-h-dvh place-items-center overflow-y-auto px-4 py-10">
@@ -63,7 +63,7 @@
 				<Logo size={44} />
 				<h1 class="mt-4 text-lg font-semibold tracking-tight">Finish setting up your account</h1>
 				<p class="mt-1.5 text-[0.8125rem] text-muted-foreground">
-					pg·modern now has user accounts. Your existing password was kept on the account
+					Lanthorn now has user accounts. Your existing password was kept on the account
 					<code class="font-mono text-foreground">{data.user.email}</code> — add your name and email so you can sign in with them from now on.
 				</p>
 			</div>

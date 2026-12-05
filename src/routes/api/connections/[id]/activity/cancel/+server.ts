@@ -25,7 +25,7 @@ export const POST: RequestHandler = handler(async ({ params, request, locals }) 
 		audit(locals, action, { connection: conn, detail: `pid ${pid} — failed: ${toQueryError(err).message}` });
 		throw err;
 	}
-	if (outcome.status === 'self') throw new BadRequest('That is pg·modern’s own session for this request');
+	if (outcome.status === 'self') throw new BadRequest('That is Lanthorn’s own session for this request');
 	if (outcome.status === 'missing') throw new NotFound(`No session with pid ${pid}`);
 
 	const t = outcome.target;

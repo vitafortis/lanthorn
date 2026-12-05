@@ -20,7 +20,7 @@ const APP_PORT = 5188;
 const APP = `http://127.0.0.1:${APP_PORT}`;
 const DB = { user: 'homelab', password: 'demo-password' };
 const ADMIN_PASSWORD = 'demo-admin-password';
-const CONTAINER = 'pg-modern-screenshot-db';
+const CONTAINER = 'lanthorn-screenshot-db';
 
 const tmp = mkdtempSync(join(tmpdir(), 'pgm-shots-'));
 const STACKS = '/tmp/homelab/stacks';
@@ -82,7 +82,7 @@ async function main() {
 			PGM_DATA_DIR: join(tmp, 'data'),
 			PGM_DOCKER_HOSTS: `tcp://127.0.0.1:${DOCKER_PORT}`,
 			PGM_SCAN_PATHS: STACKS,
-			PGM_SELF_CONTAINER: 'pg-modern',
+			PGM_SELF_CONTAINER: 'lanthorn',
 			NODE_OPTIONS: '--disable-warning=ExperimentalWarning'
 		}
 	});
@@ -108,8 +108,8 @@ async function main() {
 		data: {
 			// Shown on the login and integrations pages; never contacted.
 			name: 'Authentik',
-			issuer: 'https://auth.home.arpa/application/o/pg-modern/',
-			clientId: 'pg-modern',
+			issuer: 'https://auth.home.arpa/application/o/lanthorn/',
+			clientId: 'lanthorn',
 			clientSecret: 'demo-secret',
 			autoCreate: '*@home.arpa',
 			adminEmails: 'sam@home.arpa',
@@ -119,10 +119,14 @@ async function main() {
 	await page.request.post(`${APP}/api/managers`, {
 		data: { name: 'Arcane', url: `http://127.0.0.1:${ARCANE_PORT}`, apiKey: 'arc_demo' }
 	});
-	await page.request.post(`${APP}/api/auth/logout`);
-	await page.goto(`${APP}/login`, { waitUntil: 'networkidle' });
-	await shot('login');
-	await page.request.post(`${APP}/api/auth/login`, { data: { email: 'sam@home.arpa', password: ADMIN_PASSWORD } });
+	// The sign-in page, seen from a browser with no session.
+	const anon = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'dark' });
+	const signIn = await anon.newPage();
+	await signIn.goto(`${APP}/login`, { waitUntil: 'networkidle' });
+	await sleep(400);
+	await signIn.screenshot({ path: join(OUT, 'login.png') });
+	console.log('  ✓ login.png');
+	await anon.close();
 
 	// Saved connections, as if imported earlier.
 	const api = (method, path, data) => page.request.fetch(`${APP}${path}`, { method, data }).then((r) => r.json());

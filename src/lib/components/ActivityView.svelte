@@ -312,7 +312,7 @@
 					<h3 class="mr-1 text-[0.8125rem] font-semibold">Sessions</h3>
 					<span class="text-[0.6875rem] text-muted-foreground tabular-nums">{filtered.length} shown{hiddenCount ? ` · ${hiddenCount} hidden` : ''}</span>
 					<div class="ml-auto flex flex-wrap items-center gap-1.5">
-						{#each [{ label: 'Idle', get: () => hideIdle, set: (v: boolean) => (hideIdle = v) }, { label: 'Background', get: () => hideBackground, set: (v: boolean) => (hideBackground = v) }, { label: 'pg·modern', get: () => hideOwn, set: (v: boolean) => (hideOwn = v) }] as f (f.label)}
+						{#each [{ label: 'Idle', get: () => hideIdle, set: (v: boolean) => (hideIdle = v) }, { label: 'Background', get: () => hideBackground, set: (v: boolean) => (hideBackground = v) }, { label: 'Lanthorn', get: () => hideOwn, set: (v: boolean) => (hideOwn = v) }] as f (f.label)}
 							<button
 								class="h-7 rounded-lg border px-2.5 text-[0.6875rem] transition-colors {f.get()
 									? 'border-border text-muted-foreground line-through decoration-muted-foreground/50 hover:text-foreground'
@@ -376,7 +376,7 @@
 											{#if s.self}
 												<span class="mt-1 badge badge-primary" title="The session that fetched this list">this request</span>
 											{:else if s.pgModern}
-												<span class="mt-1 badge" title="One of pg·modern’s pooled sessions">pg·modern</span>
+												<span class="mt-1 badge" title="One of Lanthorn’s pooled sessions">Lanthorn</span>
 											{/if}
 										</td>
 										<td class="px-2 py-2">

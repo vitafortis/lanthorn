@@ -2,7 +2,7 @@
   <img src="docs/logo.svg" width="64" height="64" alt="" />
 </p>
 
-<h1 align="center">pg·modern</h1>
+<h1 align="center">Lanthorn</h1>
 
 <p align="center">
   A modern, self-hosted database console for the homelab — Postgres, MySQL, MariaDB and SQLite.<br />
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/overview.png" alt="pg·modern overview" />
+  <img src="docs/screenshots/overview.png" alt="Lanthorn overview" />
 </p>
 
 ## Features
@@ -31,12 +31,12 @@
 - **Alerts**: background checks for unreachable databases, connections near `max_connections`, long-running queries, database size and growth, transaction ID wraparound and replication lag, sent to Slack, Discord, Telegram, Pushover, Gotify, ntfy, Matrix, email (SMTP), Home Assistant, a generic JSON webhook or Apprise, with per-channel routing, quiet hours, rate limiting and a delivery log.
 - **Size history**: hourly database and table sizes, kept for a year, with a growth chart and the fastest-growing tables in each connection's overview.
 - **Health checks**: a Health tab with unused, duplicate and invalid indexes, missing foreign key indexes, bloat, vacuum, wraparound, sequences, long transactions, cache and connection usage, each with a plain-language explanation and a suggested fix to open in the editor (never run for you). See [Health checks](#health-checks).
-- **Read-only user helper**: generates the SQL for a dedicated least-privilege login, applies it if you choose, and switches the connection to it. See [A read-only user for pg·modern](#a-read-only-user-for-pgmodern).
+- **Read-only user helper**: generates the SQL for a dedicated least-privilege login, applies it if you choose, and switches the connection to it. See [A read-only user for Lanthorn](#a-read-only-user-for-pgmodern).
 - **Database backups**: scheduled `pg_dump` / `mariadb-dump` dumps (hourly, daily or weekly, with retention) to a folder, an NFS/SMB share, an SFTP server or S3-compatible storage such as MinIO. Download, restore and test destinations from the UI.
 - **Backup & restore**: an encrypted, passphrase-protected file with connections, users and settings that restores on a fresh install.
 - **Users and SSO**: sign in with any OIDC provider (Authentik, Authelia, Keycloak, Pocket ID, Google, …). Accounts can be created automatically for matching emails. *Admins* manage everything; *viewers* browse and query read-only.
 - **Schema diagram**: an ER view of each schema (each database, on MySQL) built from its foreign keys.
-- **Schema history and diff**: snapshot a schema (tables, columns, keys, indexes, views, functions, triggers, types, extensions) before an upgrade, then compare any two of: a snapshot, the live schema, or another connection's schema on the same engine. Changes are grouped by object type, with column-level detail, text diffs of view and function definitions, and a best-effort draft migration. Optionally, pg·modern checks the schema every 6 hours and stores a snapshot when it changed, so app upgrades show up in the timeline.
+- **Schema history and diff**: snapshot a schema (tables, columns, keys, indexes, views, functions, triggers, types, extensions) before an upgrade, then compare any two of: a snapshot, the live schema, or another connection's schema on the same engine. Changes are grouped by object type, with column-level detail, text diffs of view and function definitions, and a best-effort draft migration. Optionally, Lanthorn checks the schema every 6 hours and stores a snapshot when it changed, so app upgrades show up in the timeline.
 - **Command palette**: `⌘K` (`Ctrl+K` on Linux/Windows) searches connections, tables and views, pages, saved queries and actions from anywhere.
 - **Status API for dashboards**: read-only API tokens for Homepage, Glance, Uptime Kuma and Home Assistant (see [Dashboards and monitoring](#dashboards-and-monitoring)).
 - **Light and dark** themes, and multi-arch images (`amd64`, `arm64`).
@@ -46,8 +46,8 @@
 ### Docker Compose (recommended)
 
 ```sh
-mkdir pg-modern && cd pg-modern
-curl -fsSLO https://raw.githubusercontent.com/vitafortis/pg-modern/main/compose.yaml
+mkdir lanthorn && cd lanthorn
+curl -fsSLO https://raw.githubusercontent.com/vitafortis/lanthorn/main/compose.yaml
 # edit the /opt/stacks volume to point at where your stacks live
 docker compose up -d
 ```
@@ -58,50 +58,50 @@ Open `http://<your-host>:3030`. A short setup wizard creates the admin account (
 2. **Files** scans the mounted stacks folder. You can add more folders right there.
 3. Tick what you want, rename anything you like, and **Import**. New connections are read-only.
 
-The default [`compose.yaml`](compose.yaml) runs pg·modern next to a [read-only Docker socket proxy](https://github.com/Tecnativa/docker-socket-proxy), so it never gets the raw socket.
+The default [`compose.yaml`](compose.yaml) runs Lanthorn next to a [read-only Docker socket proxy](https://github.com/Tecnativa/docker-socket-proxy), so it never gets the raw socket.
 
 ### `docker run`
 
 ```sh
-docker run -d --name pg-modern \
+docker run -d --name lanthorn \
   -p 3030:3000 \
   -v pg-modern-data:/data \
   -v /opt/stacks:/stacks:ro -e PGM_SCAN_PATHS=/stacks \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   --group-add "$(stat -c %g /var/run/docker.sock)" \
   --add-host host.docker.internal:host-gateway \
-  ghcr.io/vitafortis/pg-modern:latest
+  ghcr.io/vitafortis/lanthorn:latest
 ```
 
 The container runs as an unprivileged user. `--group-add` gives it read access to the Docker socket. Leave the socket mount out if you don't want container discovery.
 
 ### Using Arcane?
 
-If [Arcane](https://getarcane.app) manages your stacks, you don't need to mount anything. Through Arcane's API, pg·modern reads every container (environment variables, published ports, networks) and every project's compose file and `.env`, across every environment (host) Arcane manages. That includes databases that aren't Arcane projects.
+If [Arcane](https://getarcane.app) manages your stacks, you don't need to mount anything. Through Arcane's API, Lanthorn reads every container (environment variables, published ports, networks) and every project's compose file and `.env`, across every environment (host) Arcane manages. That includes databases that aren't Arcane projects.
 
 1. In Arcane, go to **Settings → API Keys** and create a key with only these read-only permissions: `environments:list`, `projects:list`, `projects:read`, `containers:list` and `containers:read`. Without the two container permissions, only Arcane projects are scanned.
-2. In pg·modern, open **Integrations → Arcane**, enter your Arcane URL (e.g. `http://arcane.lan:3552`) and the key, then **Test** and **Connect**. Or set `PGM_ARCANE_URL` and `PGM_ARCANE_API_KEY`.
+2. In Lanthorn, open **Integrations → Arcane**, enter your Arcane URL (e.g. `http://arcane.lan:3552`) and the key, then **Test** and **Connect**. Or set `PGM_ARCANE_URL` and `PGM_ARCANE_API_KEY`.
 3. Open **Discover → Arcane**.
 
 Published ports resolve to each environment's host address. The API key is stored encrypted, like database passwords.
 
-If you'd rather scan the files directly, run pg·modern on the Arcane host and mount the projects folder at the same path, e.g. `- /opt/projects:/opt/projects:ro`. If Arcane writes `.env` files readable only by root, the container's non-root user can't read them; that's another reason to prefer the API.
+If you'd rather scan the files directly, run Lanthorn on the Arcane host and mount the projects folder at the same path, e.g. `- /opt/projects:/opt/projects:ro`. If Arcane writes `.env` files readable only by root, the container's non-root user can't read them; that's another reason to prefer the API.
 
 ### Reaching your databases
 
-pg·modern connects from inside its own container, so for each database it needs a route.
+Lanthorn connects from inside its own container, so for each database it needs a route.
 
 - **Published ports** (`5432:5432`) work out of the box through `host.docker.internal`.
-- **Unpublished databases** need pg·modern on the same Docker network. Add the network to the `pg-modern` service (see the comments in `compose.yaml`).
+- **Unpublished databases** need Lanthorn on the same Docker network. Add the network to the `lanthorn` service (see the comments in `compose.yaml`).
 - **Remote hosts** just need the host and port.
 
-Discovery probes every address it knows for a server and preselects the first one that answers. It also shows which Docker networks each database is on, which of them pg·modern shares, and for databases it can't reach, the compose change that attaches pg·modern to the right network. pg·modern finds its own container by hostname or IP; set `PGM_SELF_CONTAINER` if you gave it a custom hostname.
+Discovery probes every address it knows for a server and preselects the first one that answers. It also shows which Docker networks each database is on, which of them Lanthorn shares, and for databases it can't reach, the compose change that attaches Lanthorn to the right network. Lanthorn finds its own container by hostname or IP; set `PGM_SELF_CONTAINER` if you gave it a custom hostname.
 
 When a saved connection's address changes (a new port, a moved container), Discover flags it and can update the saved connection in place.
 
 ## Users and SSO
 
-pg·modern has two roles:
+Lanthorn has two roles:
 
 | | Admin | Viewer |
 | --- | --- | --- |
@@ -114,17 +114,17 @@ Set a viewer's access from **Users → Connections**. Every unlock is time-limit
 
 The first admin is created by the setup wizard, or headlessly with `PGM_ADMIN_EMAIL` and `PGM_ADMIN_PASSWORD`, which create it on first start and skip the wizard. Add more people from the **Users** page, or let them sign in through SSO. Everyone can change their name, email and password under **My account** (click your name in the sidebar).
 
-**Upgrading from a version without accounts?** Your old password still works. Sign in as **`admin`**, and pg·modern asks once for your name and email; after that, sign in with your email.
+**Upgrading from a version without accounts?** Your old password still works. Sign in as **`admin`**, and Lanthorn asks once for your name and email; after that, sign in with your email.
 
 ### OIDC
 
 Create an OIDC client in your identity provider (confidential, authorization code flow) with this redirect URI:
 
 ```
-https://<your pg-modern host>/auth/oidc/callback
+https://<your lanthorn host>/auth/oidc/callback
 ```
 
-Then open **Integrations → Single sign-on** in pg·modern:
+Then open **Integrations → Single sign-on** in Lanthorn:
 
 1. Pick your provider, then fill in the issuer URL, client ID and secret.
 2. Click **Test**, then **Enable single sign-on**.
@@ -135,8 +135,8 @@ The redirect URI to register is shown there, with a copy button. Or configure it
 
 ```yaml
 environment:
-  PGM_OIDC_ISSUER: https://auth.example.com/application/o/pg-modern/
-  PGM_OIDC_CLIENT_ID: pg-modern
+  PGM_OIDC_ISSUER: https://auth.example.com/application/o/lanthorn/
+  PGM_OIDC_CLIENT_ID: lanthorn
   PGM_OIDC_CLIENT_SECRET: ${PGM_OIDC_CLIENT_SECRET}
   PGM_OIDC_NAME: Authentik                       # login button label
   PGM_OIDC_AUTO_CREATE: "*@example.com,friend@gmail.com"
@@ -144,7 +144,7 @@ environment:
   # PGM_LOCAL_LOGIN: disabled                    # SSO only, once it works
 ```
 
-If SSO breaks while password sign-in is off, start pg·modern with `PGM_LOCAL_LOGIN=enabled` to get the password form back.
+If SSO breaks while password sign-in is off, start Lanthorn with `PGM_LOCAL_LOGIN=enabled` to get the password form back.
 
 When someone signs in:
 
@@ -189,18 +189,18 @@ Each item has `id`, `name`, `engine`, `flavor`, `status` (`up` / `down`), `laten
 Send the token as `Authorization: Bearer pgm_…`. Widgets that can't set headers can use `?token=pgm_…`. URLs end up in reverse-proxy logs and browser history, so prefer the header, and give such a widget its own token that you can revoke on its own.
 
 ```sh
-curl -H "Authorization: Bearer $PGM_TOKEN" http://pg-modern.lan:3030/api/status
+curl -H "Authorization: Bearer $PGM_TOKEN" http://lanthorn.lan:3030/api/status
 ```
 
 **[Homepage](https://gethomepage.dev)** (`services.yaml`, customapi widget):
 
 ```yaml
 - Databases:
-    - pg·modern:
-        href: http://pg-modern.lan:3030
+    - Lanthorn:
+        href: http://lanthorn.lan:3030
         widget:
           type: customapi
-          url: http://pg-modern.lan:3030/api/status
+          url: http://lanthorn.lan:3030/api/status
           refreshInterval: 60000
           headers:
             Authorization: Bearer pgm_xxxxxxxx
@@ -219,7 +219,7 @@ curl -H "Authorization: Bearer $PGM_TOKEN" http://pg-modern.lan:3030/api/status
 - type: custom-api
   title: Databases
   cache: 1m
-  url: http://pg-modern.lan:3030/api/status
+  url: http://lanthorn.lan:3030/api/status
   headers:
     Authorization: Bearer pgm_xxxxxxxx
   template: |
@@ -237,13 +237,13 @@ curl -H "Authorization: Bearer $PGM_TOKEN" http://pg-modern.lan:3030/api/status
     </ul>
 ```
 
-**[Uptime Kuma](https://github.com/louislam/uptime-kuma)**: add an *HTTP(s) - Json Query* monitor for `http://pg-modern.lan:3030/api/status/<id>` with the header `{"Authorization": "Bearer pgm_xxxxxxxx"}`, JSON query `status` and expected value `up`. Or use an *HTTP(s) - Keyword* monitor with keyword `"status":"up"`, or a plain *HTTP(s)* monitor on `…/api/status/<id>?strict=1`, which answers 503 while the database is down.
+**[Uptime Kuma](https://github.com/louislam/uptime-kuma)**: add an *HTTP(s) - Json Query* monitor for `http://lanthorn.lan:3030/api/status/<id>` with the header `{"Authorization": "Bearer pgm_xxxxxxxx"}`, JSON query `status` and expected value `up`. Or use an *HTTP(s) - Keyword* monitor with keyword `"status":"up"`, or a plain *HTTP(s)* monitor on `…/api/status/<id>?strict=1`, which answers 503 while the database is down.
 
 **[Home Assistant](https://www.home-assistant.io/integrations/rest/)** (`configuration.yaml`):
 
 ```yaml
 rest:
-  - resource: http://pg-modern.lan:3030/api/status
+  - resource: http://lanthorn.lan:3030/api/status
     scan_interval: 60
     headers:
       Authorization: !secret pgm_status_token   # "Bearer pgm_xxxxxxxx"
@@ -261,7 +261,7 @@ rest:
           {{ (value_json['items'] | selectattr('name', 'eq', 'Nextcloud') | map(attribute='status') | first) == 'up' }}
 ```
 
-**Badge** in a wiki or dashboard (image tags can't send headers, so use a dedicated token): `![db](http://pg-modern.lan:3030/api/status/badge/<id>.svg?token=pgm_xxxxxxxx)`.
+**Badge** in a wiki or dashboard (image tags can't send headers, so use a dedicated token): `![db](http://lanthorn.lan:3030/api/status/badge/<id>.svg?token=pgm_xxxxxxxx)`.
 
 ## Images
 
@@ -269,11 +269,20 @@ Images are published to the GitHub Container Registry for `linux/amd64` and `lin
 
 | Tag | Tracks |
 | --- | --- |
-| `ghcr.io/vitafortis/pg-modern:latest` | the latest build of `main` |
-| `ghcr.io/vitafortis/pg-modern:1`, `:1.2`, `:1.2.3` | releases (`v*` tags) |
-| `ghcr.io/vitafortis/pg-modern:sha-abc1234` | a specific commit |
+| `ghcr.io/vitafortis/lanthorn:latest` | the latest build of `main` |
+| `ghcr.io/vitafortis/lanthorn:1`, `:1.2`, `:1.2.3` | releases (`v*` tags) |
+| `ghcr.io/vitafortis/lanthorn:sha-abc1234` | a specific commit |
 
-To build it yourself: `docker build -t pg-modern .`
+To build it yourself: `docker build -t lanthorn .`
+
+### Upgrading from pg·modern
+
+Lanthorn was called pg·modern. To upgrade, change the image to `ghcr.io/vitafortis/lanthorn` (the `pg-modern` image no longer gets updates) and keep everything else:
+
+- The data volume keeps its name (`pg-modern-data`) and the database file inside it (`pg-modern.db`), so nothing moves.
+- Settings still use the `PGM_` prefix, and API tokens still start with `pgm_`. Existing tokens, sessions and encrypted passwords keep working.
+- Configuration backups made by pg·modern restore in Lanthorn. New ones are named `lanthorn-backup-<date>.pgmbackup`.
+- JSON webhook alerts still send `"source": "pg-modern"`, so filters on it keep matching.
 
 ## Screenshots
 
@@ -294,27 +303,27 @@ To build it yourself: `docker build -t pg-modern .`
 
 ## SQLite
 
-A SQLite connection is a database file, so there's no host, user or password: choose **SQLite** in the connection dialog and enter the path as pg·modern sees it (inside its container, mount the app's folder — `/opt/appdata:/appdata:ro` — and use `/appdata/sonarr/sonarr.db`). Browsing, the query editor, structure, the schema diagram, autocomplete, history, saved queries and the audit log work as for the other engines. The overview shows the file and `-wal` sizes, page size, journal mode, free pages and the largest tables (sizes from `dbstat` and exact row counts for files up to 1 GB, `sqlite_stat1` estimates above). Explain shows `EXPLAIN QUERY PLAN` as a tree; there's no `EXPLAIN ANALYZE` and no Activity tab, since there's no server.
+A SQLite connection is a database file, so there's no host, user or password: choose **SQLite** in the connection dialog and enter the path as Lanthorn sees it (inside its container, mount the app's folder — `/opt/appdata:/appdata:ro` — and use `/appdata/sonarr/sonarr.db`). Browsing, the query editor, structure, the schema diagram, autocomplete, history, saved queries and the audit log work as for the other engines. The overview shows the file and `-wal` sizes, page size, journal mode, free pages and the largest tables (sizes from `dbstat` and exact row counts for files up to 1 GB, `sqlite_stat1` estimates above). Explain shows `EXPLAIN QUERY PLAN` as a tree; there's no `EXPLAIN ANALYZE` and no Activity tab, since there's no server.
 
 - **Read-only** connections open the file with `SQLITE_OPEN_READONLY` and a `mode=ro` URI, turn on `PRAGMA query_only`, run each script in a transaction that is rolled back, and only let `SELECT`, `VALUES`, `EXPLAIN` and read-only pragmas through — a read-only handle would still run `VACUUM INTO '/somewhere'` (which writes a new file) and `ATTACH`, so those are refused, as are pragmas that change settings and `load_extension()`. Live databases are never opened `immutable`.
 - **Writes** follow the usual permission model (a read/write connection or a temporary unlock; `DROP`, `DELETE`/`UPDATE` without `WHERE` ask first). They go straight into the file the app is using, so keep them small or stop the app first.
 - **Locks**: statements wait up to 5 s (`PGM_SQLITE_BUSY_TIMEOUT_MS`) for the owning app's write lock instead of failing at once. Queries run off the main thread — introspection on worker threads, scripts in a short-lived child process — so a long query never blocks the UI, and **Cancel** or the statement timeout kills it outright.
-- **WAL databases** (most apps use WAL) need their `-shm` and `-wal` files readable to be read, or a writable folder so SQLite can create them. A WAL database in a folder mounted `:ro` whose app isn't running (so there's no `-shm`) fails to open; pg·modern says so and suggests mounting the folder read-write (the file is still opened read-only) or using a snapshot.
-- pg·modern's own data folder can't be opened as a connection.
+- **WAL databases** (most apps use WAL) need their `-shm` and `-wal` files readable to be read, or a writable folder so SQLite can create them. A WAL database in a folder mounted `:ro` whose app isn't running (so there's no `-shm`) fails to open; Lanthorn says so and suggests mounting the folder read-write (the file is still opened read-only) or using a snapshot.
+- Lanthorn's own data folder can't be opened as a connection.
 
-**Discovery.** Scan folders are searched for `*.db`, `*.sqlite`, `*.sqlite3`, `*.db3` and well-known names (`home-assistant_v2.db`, `kuma.db`, `db.sqlite3`, …); a file only counts if its first 16 bytes are `SQLite format 3\0`. `-wal`, `-shm`, `-journal`, backups, caches and browser profiles are skipped. Each candidate is labelled with the app its path suggests (`Sonarr · sonarr.db`, `Vaultwarden · db.sqlite3`). On the **Containers** tab, a container's bind mounts that pg·modern can also see under one of its scan folders (the same host path mounted at the same place) are searched too, and opened in place.
+**Discovery.** Scan folders are searched for `*.db`, `*.sqlite`, `*.sqlite3`, `*.db3` and well-known names (`home-assistant_v2.db`, `kuma.db`, `db.sqlite3`, …); a file only counts if its first 16 bytes are `SQLite format 3\0`. `-wal`, `-shm`, `-journal`, backups, caches and browser profiles are skipped. Each candidate is labelled with the app its path suggests (`Sonarr · sonarr.db`, `Vaultwarden · db.sqlite3`). On the **Containers** tab, a container's bind mounts that Lanthorn can also see under one of its scan folders (the same host path mounted at the same place) are searched too, and opened in place.
 
 ### Reading SQLite from containers (opt-in)
 
-Databases in named volumes or folders pg·modern can't mount are reachable through the Docker API's archive endpoint. Turn on **Integrations → SQLite in containers → Read SQLite files from containers via the Docker API**:
+Databases in named volumes or folders Lanthorn can't mount are reachable through the Docker API's archive endpoint. Turn on **Integrations → SQLite in containers → Read SQLite files from containers via the Docker API**:
 
 - Discovery `HEAD`s known app paths under each container mount (`/config/sonarr.db`, `/data/db.sqlite3`, `/app/data/kuma.db`, `/config/home-assistant_v2.db`, Jellyfin's `/config/data/jellyfin.db`, …; the `X-Docker-Container-Path-Stat` header gives the size), then streams a tar listing of each mount that isn't media or downloads, checking the header of every database-looking file, and stops after 64 MB / 5000 entries per mount.
 - Importing one copies the database — and its `-wal` and a hot `-journal`, if present — with `GET /containers/{id}/archive` into `/data/sqlite-snapshots/`, merges the WAL into the copy and opens it read-only and `immutable`. The workspace shows **Snapshot of container:/path taken at …** with a **Refresh snapshot** button (anyone who can see the connection may refresh; it's audited). Snapshot connections are always read-only: writes would only change the copy, so they can't be unlocked.
 - **Size cap**: database plus `-wal` up to 512 MB by default, configurable on the same card.
 - **Consistency**: this copies a live database. The file is re-copied if it changed during the copy, and including the `-wal` makes the snapshot consistent in practice, but it isn't a transactional backup — refresh to see newer data.
 - **Proxies**: these are `GET`/`HEAD` requests. [tecnativa/docker-socket-proxy](https://github.com/Tecnativa/docker-socket-proxy) allows them with the `CONTAINERS=1` it already needs (its rule `^(/v[\d.]+)?/containers` is a prefix match, and `POST=0` denies every method except GET/HEAD, so `PUT …/archive` — writing into a container — stays blocked). [linuxserver/socket-proxy](https://github.com/linuxserver/docker-socket-proxy) additionally needs `ALLOW_ARCHIVE=1`.
-- **Security implications**: the archive endpoint can read *any* file in *any* container — secrets, keys, `.env` files — not just databases. With `CONTAINERS=1` the proxy already permits that to anything that can reach it; this setting only decides whether pg·modern uses it. Enable it only if you trust everyone who administers pg·modern (only admins can turn it on or import snapshots), and keep the proxy on a private network.
-- **Arcane**: Arcane's API has no container file access; its volume "workspace" download works by starting a helper container and exec'ing into it, which isn't read-only from Docker's point of view, so pg·modern doesn't use it. Point pg·modern at the Docker endpoints (or socket proxies) of those hosts instead.
+- **Security implications**: the archive endpoint can read *any* file in *any* container — secrets, keys, `.env` files — not just databases. With `CONTAINERS=1` the proxy already permits that to anything that can reach it; this setting only decides whether Lanthorn uses it. Enable it only if you trust everyone who administers Lanthorn (only admins can turn it on or import snapshots), and keep the proxy on a private network.
+- **Arcane**: Arcane's API has no container file access; its volume "workspace" download works by starting a helper container and exec'ing into it, which isn't read-only from Docker's point of view, so Lanthorn doesn't use it. Point Lanthorn at the Docker endpoints (or socket proxies) of those hosts instead.
 
 ## Configuration
 
@@ -324,7 +333,7 @@ Databases in named volumes or folders pg·modern can't mount are reachable throu
 | `PGM_SECRET_KEY` | — | Master secret. Unset means a random key is generated in `secret.key` |
 | `PGM_SCAN_PATHS` | — | Comma-separated folders to scan (more can be added under Integrations) |
 | `PGM_SCAN_DEPTH` | `6` | How deep to recurse into scan folders |
-| `PGM_SELF_CONTAINER` | — | pg·modern's own container name, if Discover can't find it by hostname (used to show which databases share a network with it) |
+| `PGM_SELF_CONTAINER` | — | Lanthorn's own container name, if Discover can't find it by hostname (used to show which databases share a network with it) |
 | `PGM_DOCKER_HOSTS` | local socket | `unix://…` or `tcp://host:2375`, comma-separated |
 | `PGM_ARCANE_URL`, `PGM_ARCANE_API_KEY` | — | An Arcane instance to read projects from (or add it under Integrations) |
 | `PGM_STATEMENT_TIMEOUT_MS` | `30000` | Per-statement timeout |
@@ -352,14 +361,14 @@ Databases in named volumes or folders pg·modern can't mount are reachable throu
 - Postgres servers are recognized by image (`postgres`, `postgis`, `timescaledb`, `pgvector`, `bitnami/postgresql`, `immich-app/postgres`, …) or by `POSTGRES_PASSWORD` / `PGDATA` in their environment.
 - MySQL and MariaDB servers by image (`mysql`, `mariadb`, `percona`, `mysql/mysql-server`, `linuxserver/mariadb`, `bitnami/mysql`, `bitnami/mariadb`, `yobasystems/alpine-mariadb`, …), by root-level variables only a server sets (`MYSQL_ROOT_PASSWORD`, `MARIADB_ROOT_PASSWORD`, `MYSQL_ALLOW_EMPTY_PASSWORD`, …) or an exposed `3306`. phpMyAdmin, Adminer, exporters, proxies and backup tools are skipped.
 - Credentials come from `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`, plus the Bitnami equivalents; for MySQL/MariaDB both the app user (`MYSQL_USER` / `MARIADB_USER` with its password and database) and `root` (when a root password is set or allowed empty) are offered. Passwords kept in `*_FILE` secrets are flagged so you can type them in.
-- App containers are scanned for connection strings too. When an app points at a sibling container by service name, the candidate is rewritten to an address pg·modern can reach.
+- App containers are scanned for connection strings too. When an app points at a sibling container by service name, the candidate is rewritten to an address Lanthorn can reach.
 
 **Arcane.** For each environment, every container is inspected through the API, with the same detection as local Docker. Each project's compose and `.env` content also goes through the same parser as files on disk. Results are merged per compose project.
 
 **Files.** Scan folders are walked for `.env`, `.env.*`, `*.env`, `compose.yaml` / `docker-compose.yml` and Terraform files (`*.tf`, `*.tfvars`, `terraform.tfstate`).
 
 - `node_modules`, `.git`, `.terraform`, `*.example` and similar are skipped.
-- From each file pg·modern picks up:
+- From each file Lanthorn picks up:
   - `postgres://`, `mysql://` and `mariadb://` URLs in any variable (`mysql+pymysql://` and `jdbc:` forms too)
   - grouped keys like `DB_HOST` / `DB_USER` / `DB_PASSWORD`, `PGHOST` / `PGUSER`, `PAPERLESS_DBHOST`, `POSTGRES_*`, `MYSQL_*` / `MARIADB_*` (Nextcloud), `WORDPRESS_DB_*`, Ghost's `database__client=mysql` + `database__connection__*`, PhotoPrism's `PHOTOPRISM_DATABASE_DRIVER=mysql` + `…_SERVER=host:port`, and anything with a `DB_CONNECTION` / `*_DB_TYPE` / `*_DRIVER` naming its engine (Laravel apps like Firefly III and BookStack, Gitea, …). Without an explicit engine, port `3306` or the server container the app points at decides.
   - Compose services, with `${VAR:-default}` interpolation from the neighbouring `.env`
@@ -376,7 +385,7 @@ Scan results stay on the server, and an import refers to them by key, so a disco
 
 | Channel | What you enter |
 | --- | --- |
-| Slack | An incoming-webhook URL. Messages use Block Kit (coloured by state, with an *Open in pg·modern* button). Pick *Classic attachment* for Mattermost, Rocket.Chat and other Slack-compatible services |
+| Slack | An incoming-webhook URL. Messages use Block Kit (coloured by state, with an *Open in Lanthorn* button). Pick *Classic attachment* for Mattermost, Rocket.Chat and other Slack-compatible services |
 | Discord | A channel webhook URL |
 | Telegram | A bot token (from @BotFather) and the chat ID (`-100…` for groups and channels, or `@channelname`); optionally a self-hosted Bot API server |
 | Pushover | Your user (or group) key and an application token; optional device and sound. Critical alerts use high priority |
@@ -439,13 +448,13 @@ The generic webhook (and a Home Assistant webhook) receives a `POST` with `Conte
 
 A rule applies to all connections, or to one. A connection's own rule replaces the all-connections rule of the same kind, so you can raise a threshold for one database, or turn a check off for it by disabling its rule.
 
-**State and notifications.** Each (rule, connection) pair has its own state: *ok → pending → firing → ok*. pg·modern only notifies on transitions: when an alert fires, when it resolves (unless "Notify resolved" is off for that rule) and, while it keeps firing, again after the re-notify interval (6 h by default, 0 for never). While a database is unreachable, its other alerts keep their state rather than resolving. Every transition is kept in **Active & history**, with whether it reached the channels. Firing alerts also show as a bell on the connection's card in the overview and in the sidebar, for anyone who can see that connection.
+**State and notifications.** Each (rule, connection) pair has its own state: *ok → pending → firing → ok*. Lanthorn only notifies on transitions: when an alert fires, when it resolves (unless "Notify resolved" is off for that rule) and, while it keeps firing, again after the re-notify interval (6 h by default, 0 for never). While a database is unreachable, its other alerts keep their state rather than resolving. Every transition is kept in **Active & history**, with whether it reached the channels. Firing alerts also show as a bell on the connection's card in the overview and in the sidebar, for anyone who can see that connection.
 
 Checks are read-only, like everything else: each check uses one session per database through the normal read-only pool, with a 10 s statement timeout and a 2 s lock timeout. On MySQL/MariaDB, long queries and replication lag need the `PROCESS` and `REPLICATION CLIENT` privileges; without them, those rules stay quiet.
 
 ## Size history
 
-Once an hour, pg·modern records each connection's database size (on a MySQL login without a default database: all user databases) and its 50 largest tables: `pg_total_relation_size` on Postgres (estimated from `relpages` for tables locked by a migration or `VACUUM FULL`, so sampling never waits behind a lock), `DATA_LENGTH + INDEX_LENGTH` from `information_schema.TABLES` on MySQL/MariaDB. Hourly samples are kept for 14 days, then rolled up to one per day (the day's last sample) and kept for a year. Removing a connection deletes its history.
+Once an hour, Lanthorn records each connection's database size (on a MySQL login without a default database: all user databases) and its 50 largest tables: `pg_total_relation_size` on Postgres (estimated from `relpages` for tables locked by a migration or `VACUUM FULL`, so sampling never waits behind a lock), `DATA_LENGTH + INDEX_LENGTH` from `information_schema.TABLES` on MySQL/MariaDB. Hourly samples are kept for 14 days, then rolled up to one per day (the day's last sample) and kept for a year. Removing a connection deletes its history.
 
 Each connection's **Overview** has a **Growth** chart for 7 days (hourly), 30 days or a year (daily), and the tables that grew most over that range. Admins can **Sample** to take a reading right away. The data is also available at `GET /api/connections/<id>/growth?range=7d|30d|1y` to anyone who can see the connection.
 ## Database backups
@@ -471,7 +480,7 @@ To put backups on a NAS without mounting anything on the host, let Docker mount 
 
 ```yaml
 services:
-  pg-modern:
+  lanthorn:
     volumes:
       - pg-modern-data:/data
       - nas-backups:/backups   # then add a Folder destination at /backups
@@ -482,21 +491,21 @@ volumes:
     driver_opts:               # NFS
       type: nfs
       o: addr=nas.lan,rw,nfsvers=4
-      device: ":/volume1/backups/pg-modern"
+      device: ":/volume1/backups/lanthorn"
   # or SMB / CIFS:
   # nas-backups:
   #   driver: local
   #   driver_opts:
   #     type: cifs
   #     o: addr=nas.lan,username=backup,password=${NAS_PASSWORD},uid=1000,gid=1000,vers=3.0
-  #     device: //nas.lan/backups/pg-modern
+  #     device: //nas.lan/backups/lanthorn
 ```
 
 The container runs as uid 1000, so the share must be writable by it (NFS: squash or own the export to 1000; CIFS: the `uid`/`gid` options above).
 
 ### Schedules, retention and restores
 
-- A schedule backs up one connection or **all connections**, hourly (at a minute), daily (at `HH:MM`) or weekly, in the server's time zone (set `TZ`). If pg·modern was down at the scheduled time, the schedule runs once when it starts. **Run now** starts it immediately; **Back up now** on the Runs tab makes a one-off backup.
+- A schedule backs up one connection or **all connections**, hourly (at a minute), daily (at `HH:MM`) or weekly, in the server's time zone (set `TZ`). If Lanthorn was down at the scheduled time, the schedule runs once when it starts. **Run now** starts it immediately; **Back up now** on the Runs tab makes a one-off backup.
 - **Retention** runs after every successful backup: keep the last *N*, and/or everything younger than *N* days. A backup survives if either rule keeps it, and the newest one is always kept. One-off backups are never pruned.
 - **Runs** lists every backup and restore with its size, duration and errors. Backups can be downloaded (streamed from the folder, SFTP or S3) or deleted.
 - **Restore** puts a backup back into the same connection or another one of the same engine. The connection must accept your writes (read/write, or unlocked for a few minutes from the dialog), and you type the database name to confirm. Postgres restores use `pg_restore --clean --if-exists --no-owner`; MySQL restores pipe the dump into the `mariadb` client, with `DEFINER` clauses removed so views, routines and triggers belong to the restoring user. Every backup, download, restore and change is in the audit log.
@@ -504,7 +513,7 @@ The container runs as uid 1000, so the share must be writable by it (NFS: squash
 
 ## Backup & restore
 
-**Settings → Backup & restore** downloads a `.pgmbackup` file with pg·modern's own configuration: connections (with their passwords), saved queries, users (password hashes, SSO links, connection access and grants), and settings (discovery, Arcane managers and their API keys, single sign-on, the password sign-in toggle, and alerts: their settings, rules and notification channels with their secrets). Query history, the alert history and delivery log, the audit log, sessions and database backup destinations and schedules aren’t included.
+**Settings → Backup & restore** downloads a `.pgmbackup` file with Lanthorn's own configuration: connections (with their passwords), saved queries, users (password hashes, SSO links, connection access and grants), and settings (discovery, Arcane managers and their API keys, single sign-on, the password sign-in toggle, and alerts: their settings, rules and notification channels with their secrets). Query history, the alert history and delivery log, the audit log, sessions and database backup destinations and schedules aren’t included.
 
 The file is encrypted with a passphrase you choose (12+ characters), not the master key, so it also restores on a fresh install with a different `secret.key` or `PGM_SECRET_KEY`. Restoring first shows a preview of what would be added or updated, then merges the categories you pick: connections by id, users by email. Nothing is deleted, your own account is never changed, and settings, including the alert rules and channels, are replaced as a whole (alert rules for connections that are not on this install are skipped). The API is `POST /api/backup` and `POST /api/backup/restore` (admins only).
 
@@ -534,9 +543,9 @@ The file is encrypted with a passphrase you choose (12+ characters), not the mas
 
 Statistics-based checks are only as good as the statistics: usage counters are per server (check replicas before dropping an index) and reset on restart or `pg_stat_reset()`. A role without `pg_monitor` / `pg_read_all_stats` (or `PROCESS` on MySQL) sees only its own sessions. The tab is hidden for engines without checks. The API is `GET /api/connections/:id/health`.
 
-## A read-only user for pg·modern
+## A read-only user for Lanthorn
 
-pg·modern only needs to read, so the safest setup is a login that can't write at all. Open a connection's settings (admins) and choose **Create a read-only user for pg·modern** — connection cards also show a small, dismissible hint when a connection uses a superuser (`rolsuper`) or MySQL `root` / an account with global `ALL` or `SUPER`.
+Lanthorn only needs to read, so the safest setup is a login that can't write at all. Open a connection's settings (admins) and choose **Create a read-only user for Lanthorn** — connection cards also show a small, dismissible hint when a connection uses a superuser (`rolsuper`) or MySQL `root` / an account with global `ALL` or `SUPER`.
 
 The dialog generates the SQL, with a strong random password (28 letters and digits):
 
