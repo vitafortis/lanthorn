@@ -31,7 +31,7 @@ export interface ActivitySession {
 	xidAge: number | null;
 	xminAge: number | null;
 	blockedBy: number[];
-	/** One of pg·modern's own pooled sessions. */
+	/** One of Lanthorn's own pooled sessions. */
 	pgModern: boolean;
 	/** The backend that ran this very query. */
 	self: boolean;

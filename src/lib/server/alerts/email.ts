@@ -62,12 +62,12 @@ export function emailMessage(config: Record<string, string>, n: Notification, su
 	if (n.connection) rows.push(['Connection', `${n.connection.name} (${n.connection.engine})`]);
 	if (n.since) rows.push(['Since', n.since]);
 	rows.push(['At', n.at]);
-	const text = [n.message, '', ...rows.map(([k, v]) => `${k}: ${v}`), ...(n.url ? ['', n.url] : []), '', '— pg·modern'].join('\n');
+	const text = [n.message, '', ...rows.map(([k, v]) => `${k}: ${v}`), ...(n.url ? ['', n.url] : []), '', '— Lanthorn'].join('\n');
 	const htmlBody = `<div style="font-family:system-ui,sans-serif;font-size:14px;line-height:1.5">
 <p style="margin:0 0 12px">${esc(n.message)}</p>
 <table style="border-collapse:collapse;font-size:13px">${rows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#71717a">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
-${n.url ? `<p style="margin:12px 0 0"><a href="${esc(n.url)}">Open in pg·modern</a></p>` : ''}
-<p style="margin:16px 0 0;color:#a1a1aa;font-size:12px">Sent by pg·modern</p></div>`;
+${n.url ? `<p style="margin:12px 0 0"><a href="${esc(n.url)}">Open in Lanthorn</a></p>` : ''}
+<p style="margin:16px 0 0;color:#a1a1aa;font-size:12px">Sent by Lanthorn</p></div>`;
 	return { from: config.from, to: recipients(config.to), subject: subjectLine, text, html: htmlBody };
 }
 

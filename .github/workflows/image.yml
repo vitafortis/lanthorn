@@ -1,6 +1,6 @@
 name: Image
 
-# Publishes ghcr.io/<owner>/pg-modern for linux/amd64 and linux/arm64.
+# Publishes ghcr.io/<owner>/lanthorn for linux/amd64 and linux/arm64.
 #   push to main  -> :latest, :main, :<major>.<minor>.<run number> (minor from package.json)
 #   tag v1.2.3    -> :1.2.3, :1.2, :1, :latest
 on:
@@ -52,7 +52,7 @@ jobs:
             type=semver,pattern={{major}}
             type=raw,value=${{ steps.ver.outputs.version }},enable={{is_default_branch}}
           labels: |
-            org.opencontainers.image.title=pg-modern
+            org.opencontainers.image.title=lanthorn
             org.opencontainers.image.version=${{ steps.ver.outputs.version }}
             org.opencontainers.image.description=A modern, self-hosted Postgres console for the homelab
       - uses: docker/build-push-action@v6

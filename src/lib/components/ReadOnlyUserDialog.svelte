@@ -29,7 +29,7 @@
 
 	let ctx = $state<Context | null>(null);
 	let loadError = $state('');
-	let name = $state('pgmodern_ro');
+	let name = $state('lanthorn_ro');
 	let host = $state('%');
 	let password = $state(generatePassword());
 	let showPassword = $state(false);
@@ -144,7 +144,7 @@
 	async function switchUser() {
 		const ok = await confirmAction({
 			title: `Switch ${conn.name} to ${name}?`,
-			body: `pg·modern tests the new credentials first, then saves them (encrypted) in place of ${live.user}. Anything ${name} can’t read will no longer show up here.`,
+			body: `Lanthorn tests the new credentials first, then saves them (encrypted) in place of ${live.user}. Anything ${name} can’t read will no longer show up here.`,
 			confirmLabel: 'Test and switch'
 		});
 		if (!ok) return;
@@ -164,7 +164,7 @@
 	const shownScript = $derived(preview ? (showInScript ? preview.script : preview.redacted) : '');
 </script>
 
-<Dialog bind:open title="Create a read-only user for pg·modern" description="Generates SQL for a dedicated login that can only read. Nothing runs until you choose to." width="max-w-3xl">
+<Dialog bind:open title="Create a read-only user for Lanthorn" description="Generates SQL for a dedicated login that can only read. Nothing runs until you choose to." width="max-w-3xl">
 	{#if loadError}
 		<div class="rounded-lg border border-danger/30 bg-danger/5 p-3 text-xs">
 			<p class="font-medium">Could not read the server’s schemas and roles</p>
@@ -177,7 +177,7 @@
 		<div class="space-y-4">
 			<p class="text-xs text-muted-foreground">
 				{engineLabel(ctx.engine, live.flavor)} · connected as <span class="font-mono text-foreground">{ctx.currentUser}</span>{#if ctx.elevated}<span class="badge badge-warning ml-1.5">{mysql ? 'admin' : 'superuser'}</span>{/if}.
-				pg·modern only needs to read; a dedicated user means a bug or a mistyped query can’t change anything, even with writes unlocked.
+				Lanthorn only needs to read; a dedicated user means a bug or a mistyped query can’t change anything, even with writes unlocked.
 			</p>
 
 			<div class="grid gap-3 {mysql ? 'grid-cols-[1fr_10rem]' : ''}">

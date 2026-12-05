@@ -102,7 +102,7 @@ export const POST: RequestHandler = handler(async ({ params, request, locals }) 
 	const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
 	const built = await build(conn.id, body);
 	const transaction = built.engine === 'postgres';
-	const header = `Read-only user for pg·modern on ${conn.name}. Review, then run it as an administrator.`;
+	const header = `Read-only user for Lanthorn on ${conn.name}. Review, then run it as an administrator.`;
 
 	if (body.action === 'preview') {
 		return json({

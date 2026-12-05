@@ -73,7 +73,7 @@
 	]);
 </script>
 
-<svelte:head><title>Overview · pg·modern</title></svelte:head>
+<svelte:head><title>Overview · Lanthorn</title></svelte:head>
 
 <div class="h-full overflow-y-auto">
 	<PageHeader title="Overview" description="Every database in your homelab — Postgres, MySQL and MariaDB — in one place.">

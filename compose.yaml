@@ -1,12 +1,12 @@
-# pg·modern — default deployment.
+# Lanthorn — default deployment.
 #
 #   docker compose up -d
 #   open http://<this-host>:3030 and choose an admin password
 #
 services:
-  pg-modern:
-    image: ghcr.io/vitafortis/pg-modern:latest
-    container_name: pg-modern
+  lanthorn:
+    image: ghcr.io/vitafortis/lanthorn:latest
+    container_name: lanthorn
     restart: unless-stopped
     ports:
       - "3030:3000"
@@ -26,8 +26,8 @@ services:
       # Otherwise a random key is generated at /data/secret.key — back it up.
       # PGM_SECRET_KEY: change-me-to-a-long-random-string
       # Single sign-on and Arcane can be set up in the UI (Integrations); these are optional:
-      # PGM_OIDC_ISSUER: https://auth.example.com/application/o/pg-modern/
-      # PGM_OIDC_CLIENT_ID: pg-modern
+      # PGM_OIDC_ISSUER: https://auth.example.com/application/o/lanthorn/
+      # PGM_OIDC_CLIENT_ID: lanthorn
       # PGM_OIDC_CLIENT_SECRET: ${PGM_OIDC_CLIENT_SECRET}
       # PGM_OIDC_NAME: Authentik
       # PGM_OIDC_AUTO_CREATE: "*@example.com"
@@ -37,13 +37,13 @@ services:
       # HOST_HEADER: x-forwarded-host
     volumes:
       - pg-modern-data:/data
-      # Where your stacks live. Read-only is all pg·modern needs.
+      # Where your stacks live. Read-only is all Lanthorn needs.
       - /opt/stacks:/stacks:ro
       # Database backups on a NAS: mount a share (see volumes below), then add a
       # "Folder" destination at /backups under Backups → Destinations.
       # - nas-backups:/backups
     extra_hosts:
-      # Lets pg·modern reach database ports published on the Docker host.
+      # Lets Lanthorn reach database ports published on the Docker host.
       - host.docker.internal:host-gateway
     depends_on:
       - docker-proxy
@@ -51,13 +51,13 @@ services:
     # join their networks too, e.g.:
     # networks: [default, immich_default]
 
-  # pg·modern only lists and inspects containers, so it never gets the raw socket.
+  # Lanthorn only lists and inspects containers, so it never gets the raw socket.
   # Note: CONTAINERS=1 also allows GET /containers/{id}/archive (reading files in
-  # containers); pg·modern only uses that if you turn on "Read SQLite files from
+  # containers); Lanthorn only uses that if you turn on "Read SQLite files from
   # containers" under Integrations. POST=0 keeps writes into containers blocked.
   docker-proxy:
     image: tecnativa/docker-socket-proxy:latest
-    container_name: pg-modern-docker-proxy
+    container_name: lanthorn-docker-proxy
     restart: unless-stopped
     environment:
       CONTAINERS: 1
@@ -75,14 +75,14 @@ volumes:
   #   driver_opts:
   #     type: nfs
   #     o: addr=nas.lan,rw,nfsvers=4
-  #     device: ":/volume1/backups/pg-modern"
+  #     device: ":/volume1/backups/lanthorn"
   # SMB / CIFS:
   # nas-backups:
   #   driver: local
   #   driver_opts:
   #     type: cifs
   #     o: addr=nas.lan,username=backup,password=${NAS_PASSWORD},uid=1000,gid=1000,file_mode=0600,dir_mode=0700,vers=3.0
-  #     device: //nas.lan/backups/pg-modern
+  #     device: //nas.lan/backups/lanthorn
 
 # networks:
 #   immich_default:

@@ -68,7 +68,7 @@ const EXPLAIN_OPTIONS = /^(analyze|extended|partitions|format\s*=\s*\w+|into\s+@
 /**
  * Why a statement can't run on a read-only connection, or null if it may. Only
  * reads are allowed: SELECT / WITH / TABLE / VALUES, SHOW, DESCRIBE, EXPLAIN of a
- * read, HELP and USE (pg·modern resets the default database afterwards).
+ * read, HELP and USE (Lanthorn resets the default database afterwards).
  */
 export function readOnlyProblem(sql: string): string | null {
 	const s = normalize(sql);

@@ -32,11 +32,11 @@ function bootstrapAdmin() {
 	const b = config.bootstrapAdmin;
 	if (!b || countUsers() > 0) return;
 	if (b.password.length < 8) {
-		console.warn('[pg-modern] PGM_ADMIN_PASSWORD must be at least 8 characters; showing the setup wizard instead.');
+		console.warn('[lanthorn] PGM_ADMIN_PASSWORD must be at least 8 characters; showing the setup wizard instead.');
 		return;
 	}
 	createUser({ email: b.email, name: b.name, role: 'admin', passwordHash: hashPassword(b.password) });
-	console.log(`[pg-modern] Created admin ${b.email} from PGM_ADMIN_EMAIL.`);
+	console.log(`[lanthorn] Created admin ${b.email} from PGM_ADMIN_EMAIL.`);
 }
 
 export function authenticate(cookies: Cookies): { state: AuthState; user: User | null } {

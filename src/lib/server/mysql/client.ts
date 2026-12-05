@@ -103,7 +103,7 @@ interface PoolEntry {
 }
 
 const pools = new Map<string, PoolEntry>();
-/** Thread ids of pg·modern's own sessions per server address, so Activity can label them. */
+/** Thread ids of Lanthorn's own sessions per server address, so Activity can label them. */
 const ownThreads = new Map<string, Set<number>>();
 
 export function ownThreadIds(conn: Pick<Connection, 'host' | 'port'>): Set<number> {
@@ -138,7 +138,7 @@ function baseOptions(t: MysqlTarget, ssl: PoolOptions['ssl']): PoolOptions {
 		decimalNumbers: false,
 		charset: 'utf8mb4',
 		typeCast,
-		connectAttributes: { program_name: 'pg-modern' }
+		connectAttributes: { program_name: 'lanthorn' }
 	};
 }
 
@@ -325,7 +325,7 @@ export async function readQuery<T = Record<string, unknown>>(id: string, sql: st
 // --- errors --------------------------------------------------------------------
 
 const NETWORK_HINTS: Record<string, string> = {
-	ER_ACCESS_DENIED_ERROR: 'The server rejected this user and password from pg·modern’s address. MySQL accounts are per host (user@host) — check the account allows connections from here.',
+	ER_ACCESS_DENIED_ERROR: 'The server rejected this user and password from Lanthorn’s address. MySQL accounts are per host (user@host) — check the account allows connections from here.',
 	ER_DBACCESS_DENIED_ERROR: 'This user can’t open that database. Grant access to it, or pick a database the user can read.',
 	ER_BAD_DB_ERROR: 'That database doesn’t exist on this server.',
 	ER_CANT_EXECUTE_IN_READ_ONLY_TRANSACTION: 'This connection is read-only. Unlock writes (or switch the connection to read/write) to change data.',

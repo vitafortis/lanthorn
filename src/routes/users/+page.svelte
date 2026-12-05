@@ -101,7 +101,7 @@
 	}
 </script>
 
-<svelte:head><title>Users · pg·modern</title></svelte:head>
+<svelte:head><title>Users · Lanthorn</title></svelte:head>
 
 <div class="h-full overflow-y-auto">
 	<PageHeader title="Users" description="Who can sign in, and what they can do.">

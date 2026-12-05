@@ -88,7 +88,7 @@
 		/failed|delete/.test(a) ? 'text-danger' : /unlock|write|restore/.test(a) ? 'text-warning' : 'text-foreground';
 </script>
 
-<svelte:head><title>Audit · pg·modern</title></svelte:head>
+<svelte:head><title>Audit · Lanthorn</title></svelte:head>
 
 <div class="h-full overflow-y-auto">
 	<PageHeader title="Audit log" description="Every query, and who changed what." />

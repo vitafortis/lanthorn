@@ -54,7 +54,7 @@
 				body: JSON.stringify({ passphrase: exp.passphrase, include: exp.include })
 			});
 			if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message ?? res.statusText);
-			const name = /filename="([^"]+)"/.exec(res.headers.get('content-disposition') ?? '')?.[1] ?? 'pg-modern-backup.pgmbackup';
+			const name = /filename="([^"]+)"/.exec(res.headers.get('content-disposition') ?? '')?.[1] ?? 'lanthorn-backup.pgmbackup';
 			const url = URL.createObjectURL(await res.blob());
 			const a = Object.assign(document.createElement('a'), { href: url, download: name });
 			a.click();
@@ -152,10 +152,10 @@
 	}
 </script>
 
-<svelte:head><title>Settings · pg·modern</title></svelte:head>
+<svelte:head><title>Settings · Lanthorn</title></svelte:head>
 
 <div class="h-full overflow-y-auto">
-	<PageHeader title="Settings" description="How pg·modern protects your credentials and runs queries." />
+	<PageHeader title="Settings" description="How Lanthorn protects your credentials and runs queries." />
 
 	<div class="max-w-5xl space-y-5 px-8 pb-10">
 		<a href="/integrations" class="card flex items-center gap-3 p-4 transition-colors hover:bg-accent/40">
@@ -193,7 +193,7 @@
 		<section class="card p-5">
 			<h2 class="flex items-center gap-2 text-sm font-semibold"><Archive class="size-4 text-primary" />Backup &amp; restore</h2>
 			<p class="mt-1 text-xs text-muted-foreground">
-				An encrypted file with pg·modern's own configuration, sealed with a passphrase you choose instead of the master key, so it also restores on a new install. Query history and the audit log aren't included.
+				An encrypted file with Lanthorn's own configuration, sealed with a passphrase you choose instead of the master key, so it also restores on a new install. Query history and the audit log aren't included.
 			</p>
 
 			<div class="mt-4 grid gap-5 lg:grid-cols-2">
@@ -261,7 +261,7 @@
 				<div class="mt-5 overflow-x-auto rounded-xl border border-border">
 					<div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border px-4 py-3">
 						<p class="text-[0.8125rem] font-medium">Backup from {new Date(p.createdAt).toLocaleString()}</p>
-						<span class="font-mono text-xs text-muted-foreground">pg·modern {p.appVersion}</span>
+						<span class="font-mono text-xs text-muted-foreground">Lanthorn {p.appVersion}</span>
 						<span class="ml-auto text-xs text-muted-foreground">Choose what to restore</span>
 					</div>
 					<table class="w-full text-[0.8125rem]">

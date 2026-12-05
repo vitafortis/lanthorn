@@ -32,7 +32,7 @@ function summaryNetworks(c: ContainerSummary): ContainerNetworks {
 
 let selfCache: { at: number; value: SelfNetworks } | undefined;
 
-/** pg·modern's own networks, looked up on the configured Docker endpoints (cached briefly). */
+/** Lanthorn's own networks, looked up on the configured Docker endpoints (cached briefly). */
 export async function dockerSelf(): Promise<SelfNetworks> {
 	if (selfCache && Date.now() - selfCache.at < 60_000) return selfCache.value;
 	let value: SelfNetworks = { inContainer: IN_CONTAINER, networks: [] };
@@ -167,7 +167,7 @@ export async function pickReachable(addresses: Address[]): Promise<{ primary: Ad
 /**
  * Probes a candidate's address and its alternates, and makes the first reachable one
  * primary. Compose files and .env files say where a database *should* be; this picks
- * the address that actually answers from where pg·modern runs.
+ * the address that actually answers from where Lanthorn runs.
  */
 export async function settleAddress(c: Candidate): Promise<Candidate> {
 	const addresses = uniqueAddresses<Address>([{ host: c.host, port: c.port, label: 'as configured' }, ...(c.alternates ?? [])]);

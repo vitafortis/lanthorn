@@ -78,15 +78,15 @@ export function startMockDocker({ port, dbPort, user, password }) {
 		},
 		{
 			id: '0a1b2c3d4e5f',
-			name: 'pg-modern',
-			image: 'ghcr.io/vitafortis/pg-modern:latest',
+			name: 'lanthorn',
+			image: 'ghcr.io/vitafortis/lanthorn:latest',
 			state: 'running',
 			status: 'Up 2 hours',
-			project: 'pg-modern',
-			service: 'pg-modern',
+			project: 'lanthorn',
+			service: 'lanthorn',
 			env: {},
 			ports: { '3000/tcp': [{ HostIp: '0.0.0.0', HostPort: '3030' }] },
-			networks: { 'pg-modern_default': { IPAddress: '172.30.0.2', Aliases: ['pg-modern'] }, immich_default: { IPAddress: '172.31.12.9', Aliases: ['pg-modern'] } }
+			networks: { 'lanthorn_default': { IPAddress: '172.30.0.2', Aliases: ['lanthorn'] }, immich_default: { IPAddress: '172.31.12.9', Aliases: ['lanthorn'] } }
 		},
 		{
 			id: 'e5f6a1b2c3d4',

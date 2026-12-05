@@ -19,7 +19,7 @@ export const POST: RequestHandler = handler(async ({ request, locals }) => {
 	const { config, secrets } = resolveChannelInput(input, id);
 	const missing = missingFields(input.kind, config, secrets);
 	if (missing.length) throw new BadRequest(`Missing: ${missing.join(', ')}`);
-	const n = notificationFor(null, null, 'test', `Test notification from pg·modern, sent by ${locals.user?.email ?? 'an admin'}. Alerts arrive like this.`);
+	const n = notificationFor(null, null, 'test', `Test notification from Lanthorn, sent by ${locals.user?.email ?? 'an admin'}. Alerts arrive like this.`);
 	audit(locals, 'alerts.channel.test', { detail: input.name });
 	const started = performance.now();
 	const r = await sendTo({ channel: { id: id ?? null, name: input.name, kind: input.kind, config, options: input.options }, secrets }, n);

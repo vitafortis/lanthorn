@@ -31,7 +31,7 @@ export const RULE_KINDS: AlertRuleKind[] = ['unreachable', 'connections', 'long_
 export const RULES: Record<AlertRuleKind, RuleDef> = {
 	unreachable: {
 		label: 'Database unreachable',
-		description: 'pg·modern can’t connect for several checks in a row. Resolves (and notifies "recovered") once it answers again.',
+		description: 'Lanthorn can’t connect for several checks in a row. Resolves (and notifies "recovered") once it answers again.',
 		severity: 'critical',
 		params: [{ key: 'failures', label: 'Consecutive failed checks', unit: 'checks', min: 1, max: 60, default: 2 }],
 		defaultEnabled: true
@@ -222,7 +222,7 @@ export const CHANNELS: Record<ChannelKind, { label: string; description: string;
 			},
 			{ key: 'username', label: 'Username', placeholder: 'optional' },
 			{ key: 'password', label: 'Password', secret: true },
-			{ key: 'from', label: 'From', placeholder: 'pg·modern <alerts@example.com>', required: true },
+			{ key: 'from', label: 'From', placeholder: 'Lanthorn <alerts@example.com>', required: true },
 			{ key: 'to', label: 'To', placeholder: 'you@example.com, ops@example.com', required: true, type: 'emails' },
 			{
 				key: 'verifyCert',
@@ -260,7 +260,7 @@ export const CHANNELS: Record<ChannelKind, { label: string; description: string;
 		label: 'Webhook (JSON)',
 		description: 'POSTs a JSON document to any URL (n8n, Node-RED, your own service).',
 		fields: [
-			{ key: 'url', label: 'URL', placeholder: 'https://example.com/hooks/pg-modern', secret: true, required: true, type: 'url' },
+			{ key: 'url', label: 'URL', placeholder: 'https://example.com/hooks/lanthorn', secret: true, required: true, type: 'url' },
 			{ key: 'authorization', label: 'Authorization header', placeholder: 'Bearer … (optional)', secret: true }
 		]
 	},
@@ -268,7 +268,7 @@ export const CHANNELS: Record<ChannelKind, { label: string; description: string;
 		label: 'Apprise API',
 		description: 'An Apprise API notify endpoint, which fans out to anything Apprise supports.',
 		fields: [
-			{ key: 'url', label: 'Notify URL', placeholder: 'http://apprise:8000/notify/pg-modern', secret: true, required: true, type: 'url' },
+			{ key: 'url', label: 'Notify URL', placeholder: 'http://apprise:8000/notify/lanthorn', secret: true, required: true, type: 'url' },
 			{ key: 'tag', label: 'Tag', placeholder: 'optional' }
 		]
 	}
@@ -395,7 +395,7 @@ export interface AlertSettings {
 	intervalSeconds: number;
 	/** Re-notify a still-firing alert after this long; 0 never. */
 	renotifyHours: number;
-	/** pg·modern's address, for links in notifications. */
+	/** Lanthorn's address, for links in notifications. */
 	publicUrl: string;
 }
 

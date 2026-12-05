@@ -1,5 +1,5 @@
 /**
- * SQL for a dedicated least-privilege login that pg·modern can use instead of a
+ * SQL for a dedicated least-privilege login that Lanthorn can use instead of a
  * superuser/root account. Pure functions (no database access) so the quoting of
  * identifiers and password literals can be unit-tested; nothing here runs SQL.
  */

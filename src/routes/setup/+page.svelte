@@ -80,7 +80,7 @@
 	];
 </script>
 
-<svelte:head><title>Set up · pg·modern</title></svelte:head>
+<svelte:head><title>Set up · Lanthorn</title></svelte:head>
 
 <div class="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
 	<div class="dot-grid mask-fade pointer-events-none absolute inset-0 opacity-70"></div>
@@ -89,7 +89,7 @@
 	<div class="relative w-full max-w-lg">
 		<div class="mb-6 flex flex-col items-center text-center">
 			<Logo size={44} />
-			<h1 class="mt-4 text-lg font-semibold tracking-tight">Welcome to pg·modern</h1>
+			<h1 class="mt-4 text-lg font-semibold tracking-tight">Welcome to Lanthorn</h1>
 			<p class="mt-1 text-[0.8125rem] text-muted-foreground">A couple of minutes and you're browsing your databases.</p>
 		</div>
 

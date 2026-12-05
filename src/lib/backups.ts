@@ -28,7 +28,7 @@ export interface S3Config {
 	endpoint: string;
 	region: string;
 	bucket: string;
-	/** Key prefix ("folder"), e.g. `pg-modern/`. */
+	/** Key prefix ("folder"), e.g. `lanthorn/`. */
 	prefix: string;
 	accessKeyId: string;
 	/** Path-style URLs (endpoint/bucket/key): needed by MinIO, Garage and most NAS servers. */

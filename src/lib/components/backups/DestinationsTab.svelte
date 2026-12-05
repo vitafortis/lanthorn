@@ -49,7 +49,7 @@
 			host: '',
 			port: 22,
 			user: '',
-			remotePath: 'pg-modern',
+			remotePath: 'lanthorn',
 			hostKey: '',
 			auth: 'password',
 			password: '',
@@ -58,7 +58,7 @@
 			endpoint: '',
 			region: 'us-east-1',
 			bucket: '',
-			prefix: 'pg-modern/',
+			prefix: 'lanthorn/',
 			accessKeyId: '',
 			secretAccessKey: '',
 			pathStyle: true,
@@ -162,7 +162,7 @@
 	async function remove(d: BackupDestination) {
 		const ok = await confirmAction({
 			title: `Remove “${d.name}”?`,
-			body: 'Backup files already stored there are left in place, but pg·modern can no longer download or restore them.',
+			body: 'Backup files already stored there are left in place, but Lanthorn can no longer download or restore them.',
 			confirmLabel: 'Remove',
 			danger: true
 		});

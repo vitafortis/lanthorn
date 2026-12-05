@@ -320,7 +320,7 @@ test('email: sends through a local SMTP server; auth and STARTTLS failures read 
 	const deps = { fetch: globalThis.fetch, timeoutMs: 2000 };
 	const ok = await fakeSmtp();
 	try {
-		await deliver('email', { host: '127.0.0.1', port: ok.port, security: 'none', from: 'pg·modern <alerts@x.io>', to: 'a@x.io, b@x.io' }, {}, n, deps);
+		await deliver('email', { host: '127.0.0.1', port: ok.port, security: 'none', from: 'Lanthorn <alerts@x.io>', to: 'a@x.io, b@x.io' }, {}, n, deps);
 		assert.equal(ok.mails.length, 1);
 		assert.match(ok.mails[0], /^Subject: \[FIRING\] nextcloud-db: Database unreachable$/m);
 		assert.match(ok.mails[0], /^To: a@x\.io, b@x\.io$/m);

@@ -187,7 +187,7 @@
 	const relIcon = { table: Table2, view: Eye, matview: Layers, foreign: Table2, partitioned: Table2 };
 </script>
 
-<svelte:head><title>{conn.name} · pg·modern</title></svelte:head>
+<svelte:head><title>{conn.name} · Lanthorn</title></svelte:head>
 
 <div class="flex h-full flex-col">
 	<header class="flex h-14 shrink-0 items-center gap-3 border-b border-border px-4">

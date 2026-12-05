@@ -35,7 +35,7 @@ const SESSIONS_SQL = `select a.pid, a.usename as user, a.datname as database, a.
 	left(a.query, ${QUERY_LIMIT}) as query, coalesce(length(a.query) > ${QUERY_LIMIT}, false) as query_truncated,
 	age(a.backend_xid) as xid_age, age(a.backend_xmin) as xmin_age,
 	case when a.wait_event_type = 'Lock' then to_json(pg_blocking_pids(a.pid)) else '[]'::json end as blocked_by,
-	coalesce(a.application_name = 'pg-modern', false) as pg_modern,
+	coalesce(a.application_name in ('lanthorn', 'pg-modern'), false) as pg_modern,
 	a.pid = pg_backend_pid() as self
 from pg_stat_activity a
 order by (a.state is null), (a.state = 'idle'), a.xact_start nulls last, a.query_start nulls last, a.pid`;

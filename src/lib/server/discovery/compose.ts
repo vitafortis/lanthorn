@@ -17,7 +17,7 @@ export interface ComposeContext {
 	publishedHost?: string;
 	/** Called when the file isn't valid YAML, so callers can surface it instead of silently skipping. */
 	onParseError?: (message: string) => void;
-	/** pg·modern's own networks, to work out which services it can reach by name. */
+	/** Lanthorn's own networks, to work out which services it can reach by name. */
 	self?: SelfNetworks;
 }
 

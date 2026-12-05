@@ -34,7 +34,7 @@ export interface ConnectionInput {
 export interface Connection {
 	id: string;
 	engine: Engine;
-	/** Detected from the server version the last time pg·modern connected (MariaDB vs MySQL). */
+	/** Detected from the server version the last time Lanthorn connected (MariaDB vs MySQL). */
 	flavor: Flavor | null;
 	name: string;
 	host: string;
@@ -56,7 +56,7 @@ export interface Connection {
 }
 
 /**
- * A SQLite file copied out of a container (Docker archive API) into pg·modern's data
+ * A SQLite file copied out of a container (Docker archive API) into Lanthorn's data
  * dir. `database` of the connection points at the local copy.
  */
 export interface SqliteSnapshot {
@@ -75,7 +75,7 @@ export interface SqliteSnapshot {
 
 /** How a SQLite candidate was found, and where the file lives. */
 export interface SqliteCandidateInfo {
-	/** `file`: on pg·modern's filesystem; `mount`: a container's bind mount also visible here; `archive`: inside a container, copied through the Docker API. */
+	/** `file`: on Lanthorn's filesystem; `mount`: a container's bind mount also visible here; `archive`: inside a container, copied through the Docker API. */
 	via: 'file' | 'mount' | 'archive';
 	/** App guessed from the path (Jellyfin, Sonarr, Home Assistant, …). */
 	app?: string;
@@ -119,13 +119,13 @@ export interface Candidate {
 	 */
 	saved?: { id: string; name: string; host: string; port: number; addressChanged: boolean };
 	reachable?: boolean;
-	/** For containers: which networks the database is on and how pg·modern gets to it. */
+	/** For containers: which networks the database is on and how Lanthorn gets to it. */
 	network?: NetworkPath;
 	/** SQLite files: `database` is the path. */
 	sqlite?: SqliteCandidateInfo;
 }
 
-/** pg·modern's own container and the Docker networks it's attached to. */
+/** Lanthorn's own container and the Docker networks it's attached to. */
 export interface SelfNetworks {
 	inContainer: boolean;
 	/** Our container's name, when we found it in this Docker host's container list. */
@@ -136,12 +136,12 @@ export interface SelfNetworks {
 export interface NetworkPath {
 	/** Networks the database container is attached to. */
 	networks: string[];
-	/** Of those, the ones pg·modern is attached to as well. */
+	/** Of those, the ones Lanthorn is attached to as well. */
 	shared: string[];
 	/** Ports published on the host for the database port. */
 	published: { host: string; port: number }[];
 	via: 'shared-network' | 'published-port' | 'host-network' | 'none';
-	/** A network that pg·modern could join to reach it. */
+	/** A network that Lanthorn could join to reach it. */
 	join?: string;
 	/** The container port that could be published instead. */
 	publish?: number;

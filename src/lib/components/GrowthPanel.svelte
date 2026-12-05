@@ -119,7 +119,7 @@
 		<div class="grid h-44 place-items-center"><LoaderCircle class="size-4 animate-spin text-muted-foreground" /></div>
 	{:else if series.length < 2}
 		<div class="grid h-44 place-items-center rounded-lg border border-dashed border-border px-6 text-center text-xs text-muted-foreground">
-			Size history builds up as pg·modern samples this database once an hour. Check back in a few hours.
+			Size history builds up as Lanthorn samples this database once an hour. Check back in a few hours.
 		</div>
 	{:else}
 		<div class="grid gap-5 xl:grid-cols-[1.6fr_1fr]">

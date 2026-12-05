@@ -64,7 +64,7 @@
 	});
 </script>
 
-<svelte:head><title>Backups · pg·modern</title></svelte:head>
+<svelte:head><title>Backups · Lanthorn</title></svelte:head>
 
 <div class="h-full overflow-y-auto">
 	<PageHeader title="Backups" description="Scheduled dumps of your databases to a folder, a NAS over SFTP, or S3-compatible storage.">
@@ -82,7 +82,7 @@
 				<div>
 					<p class="font-medium">Missing client tools: {missing.join(', ')}</p>
 					<p class="mt-0.5 text-muted-foreground">
-						The pg·modern Docker image includes them. When running from source, install the PostgreSQL client (≥ your newest server's
+						The Lanthorn Docker image includes them. When running from source, install the PostgreSQL client (≥ your newest server's
 						major version) and the MariaDB client, and make sure they're on PATH. Backups of those engines fail until then.
 					</p>
 				</div>

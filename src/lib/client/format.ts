@@ -66,12 +66,12 @@ export const COLORS: Record<string, string> = {
 	slate: 'oklch(65% 0.02 260)'
 };
 
-/** Compose snippet that attaches pg·modern to existing Docker networks. */
+/** Compose snippet that attaches Lanthorn to existing Docker networks. */
 export function joinNetworksSnippet(networks: string[]): string {
 	const list = [...new Set(networks)].sort();
 	return [
 		'services:',
-		'  pg-modern:',
+		'  lanthorn:',
 		'    networks:',
 		'      - default',
 		...list.map((n) => `      - ${n}`),
